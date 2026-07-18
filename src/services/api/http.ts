@@ -18,7 +18,7 @@ export function registerAuthTokenGetter(getter: () => string | null): void {
 }
 
 interface RequestOptions extends Omit<RequestInit, 'body'> {
-  /** JSON-serializable request body; sets the Content-Type automatically. */
+  /** JSON-serializable body, or a FormData for multipart uploads. */
   body?: unknown;
   /** Skip attaching the Authorization header (e.g. for login/register). */
   skipAuth?: boolean;
@@ -33,17 +33,16 @@ const CODE_BY_STATUS: Record<number, ApiErrorCode> = {
   422: 'validation_error',
 };
 
-/**
- * Typed fetch wrapper. Serializes JSON, attaches the bearer token, and converts
- * every failure — HTTP or transport — into a normalized {@link ApiError}.
- */
-export async function apiFetch<TResponse>(
+/** Issue a request, attaching auth and normalizing transport failures. */
+async function request(
   path: string,
-  { body, skipAuth, headers, ...init }: RequestOptions = {},
-): Promise<TResponse> {
+  { body, skipAuth, headers, ...init }: RequestOptions,
+): Promise<Response> {
   const finalHeaders = new Headers(headers);
+  const isFormData = body instanceof FormData;
 
-  if (body !== undefined) {
+  // Let the browser set multipart boundaries; only set JSON type ourselves.
+  if (body !== undefined && !isFormData) {
     finalHeaders.set('Content-Type', 'application/json');
   }
 
@@ -52,12 +51,16 @@ export async function apiFetch<TResponse>(
     if (token) finalHeaders.set('Authorization', `Bearer ${token}`);
   }
 
-  let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
+    return await fetch(`${API_BASE_URL}${path}`, {
       ...init,
       headers: finalHeaders,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body:
+        body === undefined
+          ? undefined
+          : isFormData
+            ? body
+            : JSON.stringify(body),
     });
   } catch {
     throw new ApiError('Network request failed. Check your connection.', {
@@ -65,23 +68,48 @@ export async function apiFetch<TResponse>(
       code: 'network_error',
     });
   }
+}
 
-  // 204 and empty bodies resolve to `undefined`.
+/** Parse an error response body into a thrown ApiError. */
+async function throwApiError(response: Response): Promise<never> {
+  let payload: {
+    message?: string;
+    code?: ApiErrorCode;
+    fieldErrors?: Record<string, string>;
+  } = {};
+  try {
+    payload = (await response.json()) as typeof payload;
+  } catch {
+    // Non-JSON error body; fall back to status-based defaults.
+  }
+  throw new ApiError(payload.message ?? 'Request failed', {
+    status: response.status,
+    code: payload.code ?? CODE_BY_STATUS[response.status] ?? 'server_error',
+    fieldErrors: payload.fieldErrors,
+  });
+}
+
+/**
+ * Typed JSON fetch wrapper. Serializes the body, attaches the bearer token, and
+ * converts every failure — HTTP or transport — into a normalized {@link ApiError}.
+ */
+export async function apiFetch<TResponse>(
+  path: string,
+  options: RequestOptions = {},
+): Promise<TResponse> {
+  const response = await request(path, options);
   const raw = await response.text();
   const data: unknown = raw ? JSON.parse(raw) : undefined;
-
-  if (!response.ok) {
-    const payload = (data ?? {}) as {
-      message?: string;
-      code?: ApiErrorCode;
-      fieldErrors?: Record<string, string>;
-    };
-    throw new ApiError(payload.message ?? 'Request failed', {
-      status: response.status,
-      code: payload.code ?? CODE_BY_STATUS[response.status] ?? 'server_error',
-      fieldErrors: payload.fieldErrors,
-    });
-  }
-
+  if (!response.ok) await throwApiError(response);
   return data as TResponse;
+}
+
+/** Fetch binary content (file previews/downloads) as a Blob. */
+export async function apiFetchBlob(
+  path: string,
+  options: RequestOptions = {},
+): Promise<Blob> {
+  const response = await request(path, options);
+  if (!response.ok) await throwApiError(response);
+  return response.blob();
 }

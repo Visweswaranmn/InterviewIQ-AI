@@ -23,8 +23,8 @@ InterviewIQ AI helps candidates prepare end-to-end for job interviews:
 - **Learning plans & analytics** — turn weak areas into a trackable roadmap.
 
 > **Build status:** This project is built incrementally, one module at a time.
-> **Foundation**, **Module 1 — Landing Page**, and **Module 2 — Authentication**
-> are complete. See the [roadmap](#-module-roadmap).
+> **Foundation** and **Modules 1–3** (Landing Page, Authentication, Resume
+> Upload & Management) are complete. See the [roadmap](#-module-roadmap).
 
 ### Try it
 
@@ -120,6 +120,12 @@ src/
 │   │   ├── pages/        #     Login / register / reset / profile
 │   │   ├── store/        #     Zustand session store (persisted)
 │   │   └── schemas.ts    #     Zod form schemas
+│   ├── resumes/          #   Module 3 — resume upload & management
+│   │   ├── api/          #     Resume endpoint wrappers
+│   │   ├── components/   #     Dropzone, cards, preview/history modals
+│   │   ├── hooks/        #     Resume queries & mutations
+│   │   ├── lib/          #     Download helper
+│   │   └── pages/        #     Resume manager page
 │   └── errors/           #   404 / error pages
 ├── lib/                  # Utilities (cn, env validation, helpers)
 ├── services/             # Cross-feature services
@@ -167,7 +173,7 @@ Zod (see [`src/lib/env.ts`](src/lib/env.ts)). A misconfigured `.env` fails loudl
 | — | Foundation (tooling, design system, app shell) | ✅ Complete |
 | 1 | Landing Page | ✅ Complete |
 | 2 | Authentication | ✅ Complete |
-| 3 | Resume Upload | ⏳ Planned |
+| 3 | Resume Upload | ✅ Complete |
 | 4 | AI Resume Analysis | ⏳ Planned |
 | 5 | ATS Resume Score | ⏳ Planned |
 | 6 | AI Question Generator | ⏳ Planned |

@@ -1,30 +1,83 @@
-import { Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import { Menu } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Logo } from '@/components/brand/logo';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
-import { Container } from '@/components/ui/container';
+import { Button } from '@/components/ui/button';
+import { AppSidebar } from './app-sidebar';
 import { UserMenu } from './user-menu';
 
 /**
- * Shell for the authenticated app: a sticky top bar with branding and account
- * controls, wrapping the routed page content. As feature modules land, a
- * navigation sidebar will slot in alongside this bar.
+ * Shell for the authenticated app: a persistent sidebar on desktop that becomes
+ * a slide-in drawer on mobile, plus a top bar with account controls.
  */
 export function AppLayout() {
-  return (
-    <div className="flex min-h-screen flex-col bg-muted/20">
-      <header className="glass sticky top-0 z-40 border-b">
-        <Container className="flex h-16 items-center justify-between">
-          <Logo />
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <UserMenu />
-          </div>
-        </Container>
-      </header>
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const location = useLocation();
 
-      <main className="flex-1">
-        <Outlet />
-      </main>
+  // Close the mobile drawer whenever the route changes.
+  useEffect(() => {
+    setMobileNavOpen(false);
+  }, [location.pathname]);
+
+  return (
+    <div className="flex min-h-screen bg-muted/20">
+      {/* Desktop sidebar */}
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r bg-card lg:block">
+        <AppSidebar />
+      </aside>
+
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {mobileNavOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden">
+            <motion.div
+              className="absolute inset-0 bg-foreground/40 backdrop-blur-sm"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileNavOpen(false)}
+              aria-hidden
+            />
+            <motion.aside
+              className="absolute inset-y-0 left-0 w-64 border-r bg-card"
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'tween', duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <AppSidebar onNavigate={() => setMobileNavOpen(false)} />
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="glass sticky top-0 z-40 border-b">
+          <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="lg:hidden"
+              aria-label="Open navigation"
+              aria-expanded={mobileNavOpen}
+              onClick={() => setMobileNavOpen(true)}
+            >
+              <Menu />
+            </Button>
+            <Logo className="lg:hidden" iconOnly />
+            <div className="ml-auto flex items-center gap-2">
+              <ThemeToggle />
+              <UserMenu />
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }

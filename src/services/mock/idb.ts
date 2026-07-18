@@ -1,0 +1,69 @@
+/**
+ * A tiny promise-based IndexedDB wrapper for the mock backend. Resumes carry
+ * binary file blobs that would blow past localStorage's ~5 MB quota, so they
+ * live here instead. The API is intentionally minimal: get, getAll, put, delete.
+ */
+const DB_NAME = 'interviewiq-mock';
+const DB_VERSION = 1;
+
+export const STORES = {
+  resumes: 'resumes',
+  resumeFiles: 'resume-files',
+} as const;
+
+export type StoreName = (typeof STORES)[keyof typeof STORES];
+
+let dbPromise: Promise<IDBDatabase> | null = null;
+
+function openDb(): Promise<IDBDatabase> {
+  if (dbPromise) return dbPromise;
+
+  dbPromise = new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(STORES.resumes)) {
+        db.createObjectStore(STORES.resumes, { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains(STORES.resumeFiles)) {
+        db.createObjectStore(STORES.resumeFiles, { keyPath: 'id' });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+
+  return dbPromise;
+}
+
+function tx<T>(
+  store: StoreName,
+  mode: IDBTransactionMode,
+  run: (objectStore: IDBObjectStore) => IDBRequest<T>,
+): Promise<T> {
+  return openDb().then(
+    (db) =>
+      new Promise<T>((resolve, reject) => {
+        const transaction = db.transaction(store, mode);
+        const request = run(transaction.objectStore(store));
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      }),
+  );
+}
+
+export function idbGet<T>(store: StoreName, key: string): Promise<T | undefined> {
+  return tx<T | undefined>(store, 'readonly', (os) => os.get(key));
+}
+
+export function idbGetAll<T>(store: StoreName): Promise<T[]> {
+  return tx<T[]>(store, 'readonly', (os) => os.getAll());
+}
+
+export function idbPut<T>(store: StoreName, value: T): Promise<IDBValidKey> {
+  return tx<IDBValidKey>(store, 'readwrite', (os) => os.put(value));
+}
+
+export function idbDelete(store: StoreName, key: string): Promise<undefined> {
+  return tx<undefined>(store, 'readwrite', (os) => os.delete(key));
+}

@@ -12,29 +12,13 @@ import type {
 import type { User } from '@/types/user';
 import { env } from '@/lib/env';
 import { createId } from '@/lib/utils';
-import { API_BASE_URL } from '@/services/api/http';
-import type { ApiErrorCode } from '@/services/api/errors';
-import { signJwt, verifyJwt } from '../jwt';
+import { signJwt } from '../jwt';
 import { hashPassword, verifyPassword } from '../password';
-import {
-  avatarColorFor,
-  db,
-  ensureSeeded,
-  toPublicUser,
-} from '../db';
+import { avatarColorFor, db, ensureSeeded, toPublicUser } from '../db';
+import { authenticate, errorResponse, unauthorized, url } from '../shared';
 
 const DAY_SECONDS = 60 * 60 * 24;
 const RESET_TTL_MS = 1000 * 60 * 30; // 30 minutes
-
-/** Build a normalized error response the HTTP client knows how to parse. */
-function errorResponse(
-  status: number,
-  code: ApiErrorCode,
-  message: string,
-  fieldErrors?: Record<string, string>,
-) {
-  return HttpResponse.json({ code, message, fieldErrors }, { status });
-}
 
 async function issueSession(user: User, rememberMe: boolean): Promise<AuthResponse> {
   const ttlSeconds = rememberMe ? DAY_SECONDS * 30 : DAY_SECONDS;
@@ -44,16 +28,6 @@ async function issueSession(user: User, rememberMe: boolean): Promise<AuthRespon
   );
   return { user, token, expiresAt: Date.now() + ttlSeconds * 1000 };
 }
-
-/** Resolve the authenticated user id from the Authorization header, or null. */
-async function authenticate(request: Request): Promise<string | null> {
-  const header = request.headers.get('Authorization');
-  if (!header?.startsWith('Bearer ')) return null;
-  const payload = await verifyJwt(header.slice(7));
-  return payload?.sub ?? null;
-}
-
-const url = (path: string) => `${API_BASE_URL}${path}`;
 
 export const authHandlers = [
   http.post(url('/auth/register'), async ({ request }) => {
@@ -137,7 +111,7 @@ export const authHandlers = [
     const userId = await authenticate(request);
     const record = userId ? db.findById(userId) : undefined;
     if (!record) {
-      return errorResponse(401, 'unauthorized', 'Your session has expired.');
+      return unauthorized();
     }
     return HttpResponse.json(toPublicUser(record));
   }),
@@ -146,7 +120,7 @@ export const authHandlers = [
     await delay(env.VITE_API_LATENCY_MS);
     const userId = await authenticate(request);
     if (!userId) {
-      return errorResponse(401, 'unauthorized', 'Your session has expired.');
+      return unauthorized();
     }
     const body = (await request.json()) as UpdateProfileRequest;
     const updated = db.update(userId, {
@@ -164,7 +138,7 @@ export const authHandlers = [
     const userId = await authenticate(request);
     const record = userId ? db.findById(userId) : undefined;
     if (!record) {
-      return errorResponse(401, 'unauthorized', 'Your session has expired.');
+      return unauthorized();
     }
     const body = (await request.json()) as ChangePasswordRequest;
 

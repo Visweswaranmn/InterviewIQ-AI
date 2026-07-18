@@ -15,6 +15,7 @@ const ForgotPasswordPage = lazyPage(() => import('@/features/auth/pages/forgot-p
 const ResetPasswordPage = lazyPage(() => import('@/features/auth/pages/reset-password-page'), 'ResetPasswordPage');
 const AppLayout = lazyPage(() => import('@/app/layouts/app-layout'), 'AppLayout');
 const ProfilePage = lazyPage(() => import('@/features/auth/pages/profile-page'), 'ProfilePage');
+const ResumesPage = lazyPage(() => import('@/features/resumes/pages/resumes-page'), 'ResumesPage');
 
 /** Lazily load a named export as a route component (named exports keep tree-shaking clean). */
 function lazyPage<T extends Record<string, React.ComponentType>>(
@@ -58,7 +59,8 @@ export const router = createBrowserRouter([
       {
         element: withSuspense(<AppLayout />),
         children: [
-          { path: ROUTES.dashboard, element: <Navigate to={ROUTES.profile} replace /> },
+          { path: ROUTES.dashboard, element: <Navigate to={ROUTES.resumes} replace /> },
+          { path: ROUTES.resumes, element: <ResumesPage /> },
           { path: ROUTES.profile, element: <ProfilePage /> },
         ],
       },
