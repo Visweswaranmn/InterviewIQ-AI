@@ -1,15 +1,28 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
 import { PageLoader } from '@/components/feedback/page-loader';
 import { NotFoundPage } from '@/features/errors/pages/not-found-page';
+import { ProtectedRoute } from '@/features/auth/components/protected-route';
+import { PublicOnlyRoute } from '@/features/auth/components/public-only-route';
 
 // Route-level code splitting: each page ships in its own chunk and loads on demand.
-const LandingPage = lazy(() =>
-  import('@/features/landing/pages/landing-page').then((m) => ({
-    default: m.LandingPage,
-  })),
-);
+const LandingPage = lazyPage(() => import('@/features/landing/pages/landing-page'), 'LandingPage');
+const AuthLayout = lazyPage(() => import('@/features/auth/components/auth-layout'), 'AuthLayout');
+const LoginPage = lazyPage(() => import('@/features/auth/pages/login-page'), 'LoginPage');
+const RegisterPage = lazyPage(() => import('@/features/auth/pages/register-page'), 'RegisterPage');
+const ForgotPasswordPage = lazyPage(() => import('@/features/auth/pages/forgot-password-page'), 'ForgotPasswordPage');
+const ResetPasswordPage = lazyPage(() => import('@/features/auth/pages/reset-password-page'), 'ResetPasswordPage');
+const AppLayout = lazyPage(() => import('@/app/layouts/app-layout'), 'AppLayout');
+const ProfilePage = lazyPage(() => import('@/features/auth/pages/profile-page'), 'ProfilePage');
+
+/** Lazily load a named export as a route component (named exports keep tree-shaking clean). */
+function lazyPage<T extends Record<string, React.ComponentType>>(
+  loader: () => Promise<T>,
+  name: keyof T,
+) {
+  return lazy(() => loader().then((module) => ({ default: module[name] })));
+}
 
 /** Wraps a lazily-loaded element in a Suspense boundary with a page fallback. */
 function withSuspense(element: React.ReactNode) {
@@ -21,6 +34,37 @@ export const router = createBrowserRouter([
     path: ROUTES.home,
     element: withSuspense(<LandingPage />),
   },
+
+  // Auth screens — redirect away if already signed in.
+  {
+    element: <PublicOnlyRoute />,
+    children: [
+      {
+        element: withSuspense(<AuthLayout />),
+        children: [
+          { path: ROUTES.login, element: <LoginPage /> },
+          { path: ROUTES.register, element: <RegisterPage /> },
+          { path: ROUTES.forgotPassword, element: <ForgotPasswordPage /> },
+          { path: ROUTES.resetPassword, element: <ResetPasswordPage /> },
+        ],
+      },
+    ],
+  },
+
+  // Authenticated app — guarded by a valid session.
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        element: withSuspense(<AppLayout />),
+        children: [
+          { path: ROUTES.dashboard, element: <Navigate to={ROUTES.profile} replace /> },
+          { path: ROUTES.profile, element: <ProfilePage /> },
+        ],
+      },
+    ],
+  },
+
   {
     path: '*',
     element: <NotFoundPage />,

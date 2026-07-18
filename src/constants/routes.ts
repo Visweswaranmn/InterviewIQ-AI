@@ -21,7 +21,7 @@ export const ROUTES = {
   learningPlan: '/app/learning-plan',
   analytics: '/app/analytics',
   settings: '/app/settings',
-  profile: '/app/settings/profile',
+  profile: '/app/profile',
 } as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];

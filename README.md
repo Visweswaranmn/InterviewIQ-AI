@@ -23,7 +23,19 @@ InterviewIQ AI helps candidates prepare end-to-end for job interviews:
 - **Learning plans & analytics** — turn weak areas into a trackable roadmap.
 
 > **Build status:** This project is built incrementally, one module at a time.
-> **Foundation** and **Module 1 — Landing Page** are complete. See the [roadmap](#-module-roadmap).
+> **Foundation**, **Module 1 — Landing Page**, and **Module 2 — Authentication**
+> are complete. See the [roadmap](#-module-roadmap).
+
+### Try it
+
+The mock backend seeds a demo account on first load:
+
+- **Email:** `demo@interviewiq.ai`
+- **Password:** `demo1234`
+
+Or register a new account — everything persists in your browser via the mock
+service worker. The "Try the demo account" button on the login page fills these
+credentials for you.
 
 ## 🛠 Tech Stack
 
@@ -101,12 +113,19 @@ src/
 ├── constants/            # App metadata, route table
 ├── features/             # Feature modules
 │   ├── landing/          #   Module 1 — marketing landing page
-│   │   ├── components/   #     Section components
-│   │   ├── pages/        #     Route-level page
-│   │   └── data.ts       #     Static content (features, pricing, FAQ, …)
+│   ├── auth/             #   Module 2 — authentication
+│   │   ├── api/          #     Typed endpoint wrappers
+│   │   ├── components/   #     Layouts, route guards, form headers
+│   │   ├── hooks/        #     Mutations, selectors, session sync
+│   │   ├── pages/        #     Login / register / reset / profile
+│   │   ├── store/        #     Zustand session store (persisted)
+│   │   └── schemas.ts    #     Zod form schemas
 │   └── errors/           #   404 / error pages
 ├── lib/                  # Utilities (cn, env validation, helpers)
-├── store/                # Zustand stores (theme, …)
+├── services/             # Cross-feature services
+│   ├── api/              #   Typed HTTP client + error model
+│   └── mock/             #   MSW handlers, JWT, password hashing, db
+├── store/                # Global Zustand stores (theme, toasts)
 ├── styles/               # Global styles (imported via index.css)
 ├── test/                 # Test setup and helpers
 ├── types/                # Shared/ambient types
@@ -147,7 +166,7 @@ Zod (see [`src/lib/env.ts`](src/lib/env.ts)). A misconfigured `.env` fails loudl
 | --- | --- | --- |
 | — | Foundation (tooling, design system, app shell) | ✅ Complete |
 | 1 | Landing Page | ✅ Complete |
-| 2 | Authentication | ⏳ Planned |
+| 2 | Authentication | ✅ Complete |
 | 3 | Resume Upload | ⏳ Planned |
 | 4 | AI Resume Analysis | ⏳ Planned |
 | 5 | ATS Resume Score | ⏳ Planned |
