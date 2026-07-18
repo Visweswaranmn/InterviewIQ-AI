@@ -1,0 +1,190 @@
+<div align="center">
+
+# InterviewIQ AI
+
+### Master Interviews with AI
+
+An AI-powered interview preparation platform — analyze your resume, beat the ATS,
+practice realistic mock interviews by text or voice, and get scored feedback with a
+personalized learning plan.
+
+</div>
+
+---
+
+## ✨ Overview
+
+InterviewIQ AI helps candidates prepare end-to-end for job interviews:
+
+- **Resume analysis & ATS scoring** — understand how recruiters and tracking systems read your resume.
+- **AI question generation** — role- and level-specific behavioral, technical, and situational questions.
+- **Mock interviews** — adaptive text and voice sessions with an AI interviewer that keeps context.
+- **Scored feedback** — communication, technical accuracy, and confidence, with a plan to improve.
+- **Learning plans & analytics** — turn weak areas into a trackable roadmap.
+
+> **Build status:** This project is built incrementally, one module at a time.
+> **Foundation** and **Module 1 — Landing Page** are complete. See the [roadmap](#-module-roadmap).
+
+## 🛠 Tech Stack
+
+| Area | Choice |
+| --- | --- |
+| Framework | React 19 + TypeScript |
+| Build tool | Vite 8 |
+| Styling | Tailwind CSS v4 (token-based design system) |
+| Routing | React Router 7 (lazy-loaded routes) |
+| Server state | TanStack Query |
+| Client state | Zustand |
+| Forms & validation | React Hook Form + Zod |
+| Animation | Motion (Framer Motion successor) |
+| Icons | Lucide |
+| Charts | Recharts |
+| AI | Provider abstraction — **Gemini** (default) / OpenAI, with a keyless **mock** fallback |
+| Testing | Vitest + Testing Library |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js ≥ 20** (developed on Node 24)
+- **npm ≥ 10**
+
+### Installation
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment (optional — the app runs keyless with mock AI)
+cp .env.example .env.local
+
+# 3. Start the dev server
+npm run dev
+```
+
+The app runs at **http://localhost:5173**.
+
+> Without an AI API key the app transparently uses a deterministic **mock AI
+> provider**, so every feature is fully demoable out of the box. Add a
+> `VITE_GEMINI_API_KEY` to `.env.local` to switch to live Gemini responses.
+
+### Available Scripts
+
+| Script | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server with HMR |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run oxlint |
+| `npm run typecheck` | Run the TypeScript compiler (no emit) |
+| `npm run test` | Run the test suite once |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:coverage` | Run tests with a coverage report |
+| `npm run format` | Format the codebase with Prettier |
+
+## 📁 Project Structure
+
+A **feature-based architecture** — each feature owns its UI, hooks, and data,
+while cross-cutting primitives live in shared folders.
+
+```
+src/
+├── app/                  # App wiring: providers, router, query client
+├── assets/               # Static assets
+├── components/           # Shared, feature-agnostic components
+│   ├── ui/               # Design-system primitives (Button, Card, Badge, …)
+│   ├── brand/            # Logo and brand marks
+│   ├── theme/            # Theme provider + toggle
+│   ├── motion/           # Reusable animation wrappers
+│   ├── feedback/         # Loaders and status UI
+│   └── error-boundary.tsx
+├── constants/            # App metadata, route table
+├── features/             # Feature modules
+│   ├── landing/          #   Module 1 — marketing landing page
+│   │   ├── components/   #     Section components
+│   │   ├── pages/        #     Route-level page
+│   │   └── data.ts       #     Static content (features, pricing, FAQ, …)
+│   └── errors/           #   404 / error pages
+├── lib/                  # Utilities (cn, env validation, helpers)
+├── store/                # Zustand stores (theme, …)
+├── styles/               # Global styles (imported via index.css)
+├── test/                 # Test setup and helpers
+├── types/                # Shared/ambient types
+├── App.tsx               # Root composition
+└── main.tsx              # Entry point
+```
+
+## 🎨 Design System
+
+The UI is driven by a **token-based design system** defined in
+[`src/index.css`](src/index.css):
+
+- **Semantic color tokens** (`--background`, `--primary`, `--muted-foreground`, …)
+  expressed as HSL channels, mapped into Tailwind via `@theme`.
+- **Full light & dark themes** — a no-flash inline script in `index.html` applies
+  the stored theme before first paint; the OS preference is followed by default.
+- **8px spacing system**, consistent radii, and a tiered shadow scale.
+- **Accessibility built in** — visible focus rings, `prefers-reduced-motion`
+  support, semantic landmarks, and AA-contrast color pairs.
+
+## 🔐 Environment Variables
+
+All browser-exposed variables are prefixed `VITE_` and validated at startup with
+Zod (see [`src/lib/env.ts`](src/lib/env.ts)). A misconfigured `.env` fails loudly.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `VITE_AI_PROVIDER` | `gemini` | AI provider: `gemini` \| `openai` \| `mock` |
+| `VITE_GEMINI_API_KEY` | – | Google Gemini API key (enables live AI) |
+| `VITE_GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model id |
+| `VITE_OPENAI_API_KEY` | – | OpenAI API key (alternative provider) |
+| `VITE_OPENAI_MODEL` | `gpt-4o-mini` | OpenAI model id |
+| `VITE_API_LATENCY_MS` | `600` | Simulated latency for the mock backend |
+
+## 🧭 Module Roadmap
+
+| # | Module | Status |
+| --- | --- | --- |
+| — | Foundation (tooling, design system, app shell) | ✅ Complete |
+| 1 | Landing Page | ✅ Complete |
+| 2 | Authentication | ⏳ Planned |
+| 3 | Resume Upload | ⏳ Planned |
+| 4 | AI Resume Analysis | ⏳ Planned |
+| 5 | ATS Resume Score | ⏳ Planned |
+| 6 | AI Question Generator | ⏳ Planned |
+| 7 | AI Mock Interview | ⏳ Planned |
+| 8 | Voice Interview | ⏳ Planned |
+| 9 | AI Feedback | ⏳ Planned |
+| 10 | Learning Plan | ⏳ Planned |
+| 11 | Analytics Dashboard | ⏳ Planned |
+| 12 | Notifications | ⏳ Planned |
+| 13 | Settings | ⏳ Planned |
+
+## 🚢 Deployment
+
+The app is a static SPA and deploys to any static host (Vercel, Netlify, Cloudflare Pages, …).
+
+```bash
+npm run build      # outputs to dist/
+npm run preview    # sanity-check the build locally
+```
+
+**Notes for SPA hosting:**
+
+- Configure a catch-all rewrite to `index.html` so client-side routes resolve on refresh.
+- Set production `VITE_*` environment variables in your host's dashboard.
+
+## 🧪 Testing
+
+Tests run on **Vitest** with **Testing Library** and a jsdom environment.
+Setup (jest-dom matchers, `matchMedia` and `IntersectionObserver` stubs) lives in
+[`src/test/setup.ts`](src/test/setup.ts).
+
+```bash
+npm run test           # single run
+npm run test:coverage  # with coverage
+```
+
+## 📄 License
+
+Private, unpublished project.

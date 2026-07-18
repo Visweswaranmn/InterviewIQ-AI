@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6d5bf5" />
+    <meta
+      name="description"
+      content="InterviewIQ AI — Master interviews with AI. Analyze your resume, generate tailored questions, run mock interviews, and get actionable feedback."
+    />
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="InterviewIQ AI — Master Interviews with AI" />
+    <meta
+      property="og:description"
+      content="AI-powered interview preparation: resume analysis, ATS scoring, mock interviews, and personalized learning plans."
+    />
+    <meta property="og:site_name" content="InterviewIQ AI" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Set the theme class before paint to avoid a flash of the wrong theme. -->
+    <script>
+      (function () {
+        try {
+          var stored = JSON.parse(
+            localStorage.getItem('interviewiq-theme') || '{}',
+          );
+          var mode = stored && stored.state ? stored.state.mode : 'system';
+          var prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)',
+          ).matches;
+          var isDark = mode === 'dark' || (mode !== 'light' && prefersDark);
+          if (isDark) document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = isDark
+            ? 'dark'
+            : 'light';
+        } catch (e) {}
+      })();
+    </script>
+
+    <title>InterviewIQ AI — Master Interviews with AI</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

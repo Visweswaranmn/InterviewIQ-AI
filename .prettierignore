@@ -1,0 +1,6 @@
+dist
+coverage
+node_modules
+public/favicon.svg
+pnpm-lock.yaml
+package-lock.json
