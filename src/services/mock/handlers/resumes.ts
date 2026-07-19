@@ -7,6 +7,7 @@ import {
   resumeTypeFromMime,
 } from '@/features/resumes/constants';
 import { extractResumeText } from '../extract-resume';
+import { analysisDb } from '../analysis-db';
 import {
   findVersion,
   resumeDb,
@@ -160,6 +161,9 @@ export const resumeHandlers = [
     await delay(env.VITE_API_LATENCY_MS);
 
     await resumeDb.remove(resume);
+    await Promise.all(
+      resume.versions.map((v) => analysisDb.remove(v.id)),
+    );
 
     // If we removed the primary resume, promote the most recent remaining one.
     if (resume.isPrimary) {
@@ -238,6 +242,7 @@ export const resumeHandlers = [
       await delay(env.VITE_API_LATENCY_MS);
 
       await resumeDb.deleteFile(versionId);
+      await analysisDb.remove(versionId);
       const versions = resume.versions.filter((v) => v.id !== versionId);
       // If the current version was deleted, fall back to the newest remaining.
       const currentVersionId =

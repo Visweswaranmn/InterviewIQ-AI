@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { formatDistanceToNow } from 'date-fns';
 import {
   Download,
@@ -7,16 +8,18 @@ import {
   History,
   MoreVertical,
   Pencil,
+  Sparkles,
   Star,
   Trash2,
   Upload,
 } from 'lucide-react';
 import type { Resume, ResumeVersion } from '@/types/resume';
+import { paths } from '@/constants/routes';
 import { getErrorMessage } from '@/services/api/errors';
 import { cn, formatBytes } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   DropdownItem,
   DropdownMenu,
@@ -182,14 +185,20 @@ export function ResumeCard({
       </p>
 
       <div className="mt-4 flex gap-2 border-t pt-4">
+        <Link
+          to={paths.resumeAnalysis(resume.id)}
+          className={buttonVariants({ size: 'sm', className: 'flex-1' })}
+        >
+          <Sparkles aria-hidden />
+          Analyze
+        </Link>
         <Button
           variant="outline"
           size="sm"
-          className="flex-1"
           onClick={() => onPreview(version)}
+          aria-label="Preview resume"
         >
           <Eye aria-hidden />
-          Preview
         </Button>
         <Button
           variant="ghost"

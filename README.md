@@ -23,8 +23,9 @@ InterviewIQ AI helps candidates prepare end-to-end for job interviews:
 - **Learning plans & analytics** — turn weak areas into a trackable roadmap.
 
 > **Build status:** This project is built incrementally, one module at a time.
-> **Foundation** and **Modules 1–3** (Landing Page, Authentication, Resume
-> Upload & Management) are complete. See the [roadmap](#-module-roadmap).
+> **Foundation** and **Modules 1–4** (Landing Page, Authentication, Resume
+> Upload & Management, AI Resume Analysis) are complete. See the
+> [roadmap](#-module-roadmap).
 
 ### Try it
 
@@ -126,11 +127,17 @@ src/
 │   │   ├── hooks/        #     Resume queries & mutations
 │   │   ├── lib/          #     Download helper
 │   │   └── pages/        #     Resume manager page
+│   ├── analysis/         #   Module 4 — AI resume analysis
+│   │   ├── api/          #     Analysis endpoint wrappers
+│   │   ├── components/   #     Report, score cards, states
+│   │   ├── hooks/        #     Analysis query + run mutation
+│   │   └── pages/        #     Analysis page
 │   └── errors/           #   404 / error pages
 ├── lib/                  # Utilities (cn, env validation, helpers)
 ├── services/             # Cross-feature services
+│   ├── ai/               #   AI provider abstraction (Gemini / mock)
 │   ├── api/              #   Typed HTTP client + error model
-│   └── mock/             #   MSW handlers, JWT, password hashing, db
+│   └── mock/             #   MSW handlers, JWT, hashing, db, analysis engine
 ├── store/                # Global Zustand stores (theme, toasts)
 ├── styles/               # Global styles (imported via index.css)
 ├── test/                 # Test setup and helpers
@@ -174,7 +181,7 @@ Zod (see [`src/lib/env.ts`](src/lib/env.ts)). A misconfigured `.env` fails loudl
 | 1 | Landing Page | ✅ Complete |
 | 2 | Authentication | ✅ Complete |
 | 3 | Resume Upload | ✅ Complete |
-| 4 | AI Resume Analysis | ⏳ Planned |
+| 4 | AI Resume Analysis | ✅ Complete |
 | 5 | ATS Resume Score | ⏳ Planned |
 | 6 | AI Question Generator | ⏳ Planned |
 | 7 | AI Mock Interview | ⏳ Planned |

@@ -40,10 +40,15 @@ async function extractPdf(arrayBuffer: ArrayBuffer): Promise<string> {
   for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber += 1) {
     const page = await doc.getPage(pageNumber);
     const content = await page.getTextContent();
-    const line = content.items
-      .map((item) => ('str' in item ? item.str : ''))
-      .join(' ');
-    pages.push(line);
+    // Preserve line structure using pdfjs' end-of-line markers, so downstream
+    // heuristics (name/title/section detection) can rely on line breaks.
+    const parts: string[] = [];
+    for (const item of content.items) {
+      if (!('str' in item)) continue;
+      parts.push(item.str);
+      parts.push(item.hasEOL ? '\n' : ' ');
+    }
+    pages.push(parts.join(''));
   }
 
   await loadingTask.destroy();

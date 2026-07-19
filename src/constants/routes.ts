@@ -12,7 +12,8 @@ export const ROUTES = {
 
   dashboard: '/app',
   resumes: '/app/resumes',
-  resumeAnalysis: '/app/resumes/analysis',
+  /** Route pattern; build a concrete path with `paths.resumeAnalysis(id)`. */
+  resumeAnalysis: '/app/resumes/:id/analysis',
   atsScore: '/app/ats',
   questions: '/app/questions',
   mockInterview: '/app/mock-interview',
@@ -25,3 +26,8 @@ export const ROUTES = {
 } as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
+
+/** Builders for parameterized routes, so callers never hand-format paths. */
+export const paths = {
+  resumeAnalysis: (id: string) => `/app/resumes/${id}/analysis`,
+} as const;
