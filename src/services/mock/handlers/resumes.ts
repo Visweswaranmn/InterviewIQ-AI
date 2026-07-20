@@ -8,6 +8,7 @@ import {
 } from '@/features/resumes/constants';
 import { extractResumeText } from '../extract-resume';
 import { analysisDb } from '../analysis-db';
+import { atsDb } from '../ats-db';
 import {
   findVersion,
   resumeDb,
@@ -162,7 +163,10 @@ export const resumeHandlers = [
 
     await resumeDb.remove(resume);
     await Promise.all(
-      resume.versions.map((v) => analysisDb.remove(v.id)),
+      resume.versions.flatMap((v) => [
+        analysisDb.remove(v.id),
+        atsDb.remove(v.id),
+      ]),
     );
 
     // If we removed the primary resume, promote the most recent remaining one.
@@ -243,6 +247,7 @@ export const resumeHandlers = [
 
       await resumeDb.deleteFile(versionId);
       await analysisDb.remove(versionId);
+      await atsDb.remove(versionId);
       const versions = resume.versions.filter((v) => v.id !== versionId);
       // If the current version was deleted, fall back to the newest remaining.
       const currentVersionId =

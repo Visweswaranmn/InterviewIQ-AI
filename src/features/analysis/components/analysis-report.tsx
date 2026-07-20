@@ -4,7 +4,6 @@ import {
   Check,
   KeyRound,
   Lightbulb,
-  Sparkles,
   SpellCheck,
   TriangleAlert,
   UserRound,
@@ -23,6 +22,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ScoreRing } from '@/components/ui/score-ring';
+import { GeneratedByBadge } from '@/components/ai/generated-by-badge';
 
 const PRIORITY_VARIANT: Record<
   RecommendationPriority,
@@ -86,21 +86,6 @@ function ScoreOverview({ analysis }: { analysis: ResumeAnalysis }) {
         </div>
       </CardContent>
     </Card>
-  );
-}
-
-function GeneratedByBadge({ by }: { by: ResumeAnalysis['generatedBy'] }) {
-  if (by === 'mock') {
-    return (
-      <Badge variant="secondary" title="Set an API key to use a live model">
-        <Sparkles /> Sample analysis
-      </Badge>
-    );
-  }
-  return (
-    <Badge variant="default">
-      <BadgeCheck /> Analyzed by {by === 'gemini' ? 'Gemini' : 'OpenAI'}
-    </Badge>
   );
 }
 

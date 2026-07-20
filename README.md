@@ -23,9 +23,9 @@ InterviewIQ AI helps candidates prepare end-to-end for job interviews:
 - **Learning plans & analytics** — turn weak areas into a trackable roadmap.
 
 > **Build status:** This project is built incrementally, one module at a time.
-> **Foundation** and **Modules 1–4** (Landing Page, Authentication, Resume
-> Upload & Management, AI Resume Analysis) are complete. See the
-> [roadmap](#-module-roadmap).
+> **Foundation** and **Modules 1–5** (Landing Page, Authentication, Resume
+> Upload & Management, AI Resume Analysis, ATS Resume Score) are complete. See
+> the [roadmap](#-module-roadmap).
 
 ### Try it
 
@@ -132,6 +132,11 @@ src/
 │   │   ├── components/   #     Report, score cards, states
 │   │   ├── hooks/        #     Analysis query + run mutation
 │   │   └── pages/        #     Analysis page
+│   ├── ats/              #   Module 5 — ATS resume score
+│   │   ├── api/          #     ATS endpoint wrappers
+│   │   ├── components/   #     Report, radar chart, checklist
+│   │   ├── hooks/        #     ATS query + generate/toggle mutations
+│   │   └── pages/        #     ATS score page
 │   └── errors/           #   404 / error pages
 ├── lib/                  # Utilities (cn, env validation, helpers)
 ├── services/             # Cross-feature services
@@ -182,7 +187,7 @@ Zod (see [`src/lib/env.ts`](src/lib/env.ts)). A misconfigured `.env` fails loudl
 | 2 | Authentication | ✅ Complete |
 | 3 | Resume Upload | ✅ Complete |
 | 4 | AI Resume Analysis | ✅ Complete |
-| 5 | ATS Resume Score | ⏳ Planned |
+| 5 | ATS Resume Score | ✅ Complete |
 | 6 | AI Question Generator | ⏳ Planned |
 | 7 | AI Mock Interview | ⏳ Planned |
 | 8 | Voice Interview | ⏳ Planned |

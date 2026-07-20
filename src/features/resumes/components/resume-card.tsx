@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { formatDistanceToNow } from 'date-fns';
 import {
   Download,
   Eye,
   FileText,
+  Gauge,
   History,
   MoreVertical,
   Pencil,
@@ -57,6 +58,7 @@ export function ResumeCard({
 }: ResumeCardProps) {
   const version = currentVersion(resume);
   const update = useUpdateResume();
+  const navigate = useNavigate();
   const [isDownloading, setIsDownloading] = useState(false);
 
   const setPrimary = () => {
@@ -135,6 +137,15 @@ export function ResumeCard({
                 }}
               >
                 Upload new version
+              </DropdownItem>
+              <DropdownItem
+                icon={<Gauge />}
+                onSelect={() => {
+                  close();
+                  navigate(paths.atsScore(resume.id));
+                }}
+              >
+                ATS score
               </DropdownItem>
               <DropdownItem
                 icon={<History />}

@@ -53,6 +53,6 @@ describe('AnalysisReport', () => {
 
   it('labels a mock-generated analysis as a sample', () => {
     render(<AnalysisReport analysis={analysis} />);
-    expect(screen.getByText('Sample analysis')).toBeInTheDocument();
+    expect(screen.getByText('Sample result')).toBeInTheDocument();
   });
 });
