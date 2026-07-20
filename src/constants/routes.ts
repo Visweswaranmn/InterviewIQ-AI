@@ -17,6 +17,7 @@ export const ROUTES = {
   /** Route pattern; build a concrete path with `paths.atsScore(id)`. */
   atsScore: '/app/resumes/:id/ats',
   questions: '/app/questions',
+  savedQuestions: '/app/questions/saved',
   mockInterview: '/app/mock-interview',
   voiceInterview: '/app/voice-interview',
   feedback: '/app/feedback',

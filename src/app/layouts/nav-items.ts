@@ -1,4 +1,4 @@
-import { FileText, User, type LucideIcon } from 'lucide-react';
+import { FileText, MessagesSquare, User, type LucideIcon } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 
 export interface NavItem {
@@ -13,5 +13,6 @@ export interface NavItem {
  */
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Resumes', to: ROUTES.resumes, icon: FileText },
+  { label: 'Questions', to: ROUTES.questions, icon: MessagesSquare },
   { label: 'Profile', to: ROUTES.profile, icon: User },
 ];
