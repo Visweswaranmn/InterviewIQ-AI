@@ -19,6 +19,8 @@ export const ROUTES = {
   questions: '/app/questions',
   savedQuestions: '/app/questions/saved',
   mockInterview: '/app/mock-interview',
+  /** Route pattern; build with `paths.interviewReview(id)`. */
+  interviewReview: '/app/mock-interview/:id',
   voiceInterview: '/app/voice-interview',
   feedback: '/app/feedback',
   learningPlan: '/app/learning-plan',
@@ -33,4 +35,5 @@ export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 export const paths = {
   resumeAnalysis: (id: string) => `/app/resumes/${id}/analysis`,
   atsScore: (id: string) => `/app/resumes/${id}/ats`,
+  interviewReview: (id: string) => `/app/mock-interview/${id}`,
 } as const;
