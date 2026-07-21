@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AtsScore } from '@/types/ats';
 import type { ApiError } from '@/services/api/errors';
 import { analyticsSummaryKey } from '@/features/dashboard/hooks/use-analytics-summary';
+import { notificationsKey } from '@/features/notifications/hooks/use-notifications';
 import { atsApi } from '../api/ats-api';
 
 export const atsKeys = {
@@ -26,6 +27,7 @@ export function useGenerateAts(resumeId: string) {
     onSuccess: (score) => {
       queryClient.setQueryData(atsKeys.detail(resumeId), score);
       queryClient.invalidateQueries({ queryKey: analyticsSummaryKey });
+      queryClient.invalidateQueries({ queryKey: notificationsKey });
     },
   });
 }

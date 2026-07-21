@@ -8,6 +8,7 @@ import { interviewHandlers } from './interview';
 import { feedbackHandlers } from './feedback';
 import { learningHandlers } from './learning';
 import { analyticsHandlers } from './analytics';
+import { notificationHandlers } from './notifications';
 
 /** Aggregated MSW handlers. Future feature modules append their handlers here. */
 export const handlers = [
@@ -21,4 +22,5 @@ export const handlers = [
   ...feedbackHandlers,
   ...learningHandlers,
   ...analyticsHandlers,
+  ...notificationHandlers,
 ];

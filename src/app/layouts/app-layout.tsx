@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Logo } from '@/components/brand/logo';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { Button } from '@/components/ui/button';
+import { NotificationBell } from '@/features/notifications/components/notification-bell';
 import { AppSidebar } from './app-sidebar';
 import { UserMenu } from './user-menu';
 
@@ -68,6 +69,7 @@ export function AppLayout() {
             </Button>
             <Logo className="lg:hidden" iconOnly />
             <div className="ml-auto flex items-center gap-2">
+              <NotificationBell />
               <ThemeToggle />
               <UserMenu />
             </div>

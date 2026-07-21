@@ -23,10 +23,11 @@ InterviewIQ AI helps candidates prepare end-to-end for job interviews:
 - **Learning plans & analytics** — turn weak areas into a trackable roadmap.
 
 > **Build status:** This project is built incrementally, one module at a time.
-> **Foundation** and **Modules 1–11** (Landing Page, Authentication, Resume
+> **Foundation** and **Modules 1–12** (Landing Page, Authentication, Resume
 > Upload & Management, AI Resume Analysis, ATS Resume Score, AI Question
 > Generator, AI Mock Interview, Voice Interview, AI Feedback, Learning Plan,
-> Analytics Dashboard) are complete. See the [roadmap](#-module-roadmap).
+> Analytics Dashboard, Notifications) are complete. See the
+> [roadmap](#-module-roadmap).
 
 ### Try it
 
@@ -167,6 +168,10 @@ src/
 │   │   ├── components/   #     Stat tiles, charts, activity, achievements
 │   │   ├── hooks/        #     Summary query (shared invalidation key)
 │   │   └── pages/        #     Dashboard page
+│   ├── notifications/    #   Module 12 — notification center
+│   │   ├── api/          #     Notifications endpoint wrappers
+│   │   ├── components/   #     Notification bell + panel
+│   │   └── hooks/        #     Polling query + mark-read mutations
 │   └── errors/           #   404 / error pages
 ├── lib/                  # Utilities (cn, env validation, helpers)
 ├── services/             # Cross-feature services
@@ -224,7 +229,7 @@ Zod (see [`src/lib/env.ts`](src/lib/env.ts)). A misconfigured `.env` fails loudl
 | 9 | AI Feedback | ✅ Complete |
 | 10 | Learning Plan | ✅ Complete |
 | 11 | Analytics Dashboard | ✅ Complete |
-| 12 | Notifications | ⏳ Planned |
+| 12 | Notifications | ✅ Complete |
 | 13 | Settings | ⏳ Planned |
 
 ## 🚢 Deployment

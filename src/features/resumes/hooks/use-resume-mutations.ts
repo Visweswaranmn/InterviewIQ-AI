@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { Resume, UpdateResumeRequest } from '@/types/resume';
 import type { ApiError } from '@/services/api/errors';
 import { analyticsSummaryKey } from '@/features/dashboard/hooks/use-analytics-summary';
+import { notificationsKey } from '@/features/notifications/hooks/use-notifications';
 import { resumeApi } from '../api/resume-api';
 import { resumeKeys } from './use-resumes';
 
@@ -11,6 +12,7 @@ function useInvalidateResumes() {
   return () => {
     queryClient.invalidateQueries({ queryKey: resumeKeys.all });
     queryClient.invalidateQueries({ queryKey: analyticsSummaryKey });
+    queryClient.invalidateQueries({ queryKey: notificationsKey });
   };
 }
 
