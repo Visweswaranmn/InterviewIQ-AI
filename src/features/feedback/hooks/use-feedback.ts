@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { InterviewFeedback } from '@/types/feedback';
 import type { ApiError } from '@/services/api/errors';
+import { analyticsSummaryKey } from '@/features/dashboard/hooks/use-analytics-summary';
 import { feedbackApi } from '../api/feedback-api';
 
 export const feedbackKeys = {
@@ -24,6 +25,7 @@ export function useGenerateFeedback(sessionId: string) {
     mutationFn: () => feedbackApi.generate(sessionId),
     onSuccess: (feedback) => {
       queryClient.setQueryData(feedbackKeys.detail(sessionId), feedback);
+      queryClient.invalidateQueries({ queryKey: analyticsSummaryKey });
     },
   });
 }

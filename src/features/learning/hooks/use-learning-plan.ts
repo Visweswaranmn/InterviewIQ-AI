@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { LearningPlan, LearningPlanConfig } from '@/types/learning';
 import type { ApiError } from '@/services/api/errors';
+import { analyticsSummaryKey } from '@/features/dashboard/hooks/use-analytics-summary';
 import { learningApi } from '../api/learning-api';
 
 const learningKeys = { plan: ['learning-plan'] as const };
@@ -18,7 +19,10 @@ export function useGeneratePlan() {
   const queryClient = useQueryClient();
   return useMutation<LearningPlan, ApiError, LearningPlanConfig>({
     mutationFn: (config) => learningApi.generate(config),
-    onSuccess: (plan) => queryClient.setQueryData(learningKeys.plan, plan),
+    onSuccess: (plan) => {
+      queryClient.setQueryData(learningKeys.plan, plan);
+      queryClient.invalidateQueries({ queryKey: analyticsSummaryKey });
+    },
   });
 }
 
@@ -50,6 +54,9 @@ export function useToggleTask() {
     onError: (_error, _vars, context) => {
       if (context) queryClient.setQueryData(key, context.previous);
     },
-    onSuccess: (plan) => queryClient.setQueryData(key, plan),
+    onSuccess: (plan) => {
+      queryClient.setQueryData(key, plan);
+      queryClient.invalidateQueries({ queryKey: analyticsSummaryKey });
+    },
   });
 }

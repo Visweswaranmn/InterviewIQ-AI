@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ResumeAnalysis } from '@/types/analysis';
 import type { ApiError } from '@/services/api/errors';
+import { analyticsSummaryKey } from '@/features/dashboard/hooks/use-analytics-summary';
 import { analysisApi } from '../api/analysis-api';
 
 export const analysisKeys = {
@@ -24,6 +25,7 @@ export function useRunAnalysis(resumeId: string) {
     mutationFn: () => analysisApi.run(resumeId),
     onSuccess: (analysis) => {
       queryClient.setQueryData(analysisKeys.detail(resumeId), analysis);
+      queryClient.invalidateQueries({ queryKey: analyticsSummaryKey });
     },
   });
 }

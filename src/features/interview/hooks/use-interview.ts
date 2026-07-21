@@ -8,6 +8,7 @@ import type {
 import { createId } from '@/lib/utils';
 import { getErrorMessage } from '@/services/api/errors';
 import { toast } from '@/store/toast-store';
+import { analyticsSummaryKey } from '@/features/dashboard/hooks/use-analytics-summary';
 import { interviewApi } from '../api/interview-api';
 import { useInterviewStore } from '../store/interview-store';
 import { interviewKeys } from './use-interview-history';
@@ -48,6 +49,7 @@ export function useInterview() {
       });
       useInterviewStore.getState().finish(session);
       queryClient.invalidateQueries({ queryKey: interviewKeys.all });
+      queryClient.invalidateQueries({ queryKey: analyticsSummaryKey });
     } catch (error) {
       toast.error('Could not generate summary', {
         description: getErrorMessage(error),

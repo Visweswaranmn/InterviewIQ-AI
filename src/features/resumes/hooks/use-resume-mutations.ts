@@ -1,13 +1,17 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { Resume, UpdateResumeRequest } from '@/types/resume';
 import type { ApiError } from '@/services/api/errors';
+import { analyticsSummaryKey } from '@/features/dashboard/hooks/use-analytics-summary';
 import { resumeApi } from '../api/resume-api';
 import { resumeKeys } from './use-resumes';
 
-/** Refetch resume lists/details after any change. */
+/** Refetch resume lists/details (and the dashboard, which depends on them) after any change. */
 function useInvalidateResumes() {
   const queryClient = useQueryClient();
-  return () => queryClient.invalidateQueries({ queryKey: resumeKeys.all });
+  return () => {
+    queryClient.invalidateQueries({ queryKey: resumeKeys.all });
+    queryClient.invalidateQueries({ queryKey: analyticsSummaryKey });
+  };
 }
 
 export function useUploadResume() {

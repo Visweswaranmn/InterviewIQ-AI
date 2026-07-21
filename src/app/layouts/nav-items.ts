@@ -2,6 +2,7 @@ import {
   Bot,
   FileText,
   GraduationCap,
+  LayoutDashboard,
   MessagesSquare,
   Mic,
   User,
@@ -20,6 +21,7 @@ export interface NavItem {
  * modules land, keeping the sidebar and any future command palette in sync.
  */
 export const NAV_ITEMS: NavItem[] = [
+  { label: 'Dashboard', to: ROUTES.dashboard, icon: LayoutDashboard },
   { label: 'Resumes', to: ROUTES.resumes, icon: FileText },
   { label: 'Questions', to: ROUTES.questions, icon: MessagesSquare },
   { label: 'Mock Interview', to: ROUTES.mockInterview, icon: Bot },

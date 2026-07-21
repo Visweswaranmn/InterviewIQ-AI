@@ -19,6 +19,7 @@ export function AppSidebar({ onNavigate }: { onNavigate?: () => void }) {
           <NavLink
             key={item.to}
             to={item.to}
+            end={item.to === '/app'}
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { createBrowserRouter } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
 import { PageLoader } from '@/components/feedback/page-loader';
 import { NotFoundPage } from '@/features/errors/pages/not-found-page';
@@ -24,6 +24,7 @@ const MockInterviewPage = lazyPage(() => import('@/features/interview/pages/mock
 const InterviewReviewPage = lazyPage(() => import('@/features/interview/pages/interview-review-page'), 'InterviewReviewPage');
 const VoiceInterviewPage = lazyPage(() => import('@/features/voice/pages/voice-interview-page'), 'VoiceInterviewPage');
 const LearningPlanPage = lazyPage(() => import('@/features/learning/pages/learning-plan-page'), 'LearningPlanPage');
+const DashboardPage = lazyPage(() => import('@/features/dashboard/pages/dashboard-page'), 'DashboardPage');
 
 /** Lazily load a named export as a route component (named exports keep tree-shaking clean). */
 function lazyPage<T extends Record<string, React.ComponentType>>(
@@ -67,7 +68,7 @@ export const router = createBrowserRouter([
       {
         element: withSuspense(<AppLayout />),
         children: [
-          { path: ROUTES.dashboard, element: <Navigate to={ROUTES.resumes} replace /> },
+          { path: ROUTES.dashboard, element: <DashboardPage /> },
           { path: ROUTES.resumes, element: <ResumesPage /> },
           { path: ROUTES.resumeAnalysis, element: <ResumeAnalysisPage /> },
           { path: ROUTES.atsScore, element: <AtsScorePage /> },

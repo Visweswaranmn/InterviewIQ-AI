@@ -7,6 +7,7 @@ import { bookmarkHandlers } from './bookmarks';
 import { interviewHandlers } from './interview';
 import { feedbackHandlers } from './feedback';
 import { learningHandlers } from './learning';
+import { analyticsHandlers } from './analytics';
 
 /** Aggregated MSW handlers. Future feature modules append their handlers here. */
 export const handlers = [
@@ -19,4 +20,5 @@ export const handlers = [
   ...interviewHandlers,
   ...feedbackHandlers,
   ...learningHandlers,
+  ...analyticsHandlers,
 ];
