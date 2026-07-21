@@ -22,6 +22,7 @@ const QuestionsPage = lazyPage(() => import('@/features/questions/pages/question
 const SavedQuestionsPage = lazyPage(() => import('@/features/questions/pages/saved-questions-page'), 'SavedQuestionsPage');
 const MockInterviewPage = lazyPage(() => import('@/features/interview/pages/mock-interview-page'), 'MockInterviewPage');
 const InterviewReviewPage = lazyPage(() => import('@/features/interview/pages/interview-review-page'), 'InterviewReviewPage');
+const VoiceInterviewPage = lazyPage(() => import('@/features/voice/pages/voice-interview-page'), 'VoiceInterviewPage');
 
 /** Lazily load a named export as a route component (named exports keep tree-shaking clean). */
 function lazyPage<T extends Record<string, React.ComponentType>>(
@@ -73,6 +74,7 @@ export const router = createBrowserRouter([
           { path: ROUTES.savedQuestions, element: <SavedQuestionsPage /> },
           { path: ROUTES.mockInterview, element: <MockInterviewPage /> },
           { path: ROUTES.interviewReview, element: <InterviewReviewPage /> },
+          { path: ROUTES.voiceInterview, element: <VoiceInterviewPage /> },
           { path: ROUTES.profile, element: <ProfilePage /> },
         ],
       },

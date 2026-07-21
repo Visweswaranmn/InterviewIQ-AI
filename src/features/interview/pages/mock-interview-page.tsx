@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
-import { Loader2, RotateCcw } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { Container } from '@/components/ui/container';
-import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { PageHeader } from '@/components/layout/page-header';
 import { useInterview } from '../hooks/use-interview';
@@ -10,8 +9,7 @@ import { InterviewSetupForm } from '../components/interview-setup-form';
 import { InterviewHeader } from '../components/interview-header';
 import { ChatWindow } from '../components/chat-window';
 import { ChatInput } from '../components/chat-input';
-import { ChatTranscript } from '../components/chat-transcript';
-import { InterviewSummaryCard } from '../components/interview-summary-card';
+import { InterviewOutcome } from '../components/interview-outcome';
 import { RecentInterviews } from '../components/recent-interviews';
 
 export function MockInterviewPage() {
@@ -36,7 +34,7 @@ export function MockInterviewPage() {
             <RecentInterviews />
           </div>
         ) : phase === 'completed' && interview.session ? (
-          <CompletedView interview={interview} />
+          <InterviewOutcome session={interview.session} onRestart={reset} />
         ) : (
           <ActiveView interview={interview} />
         )}
@@ -81,29 +79,3 @@ function ActiveView({ interview }: { interview: ReturnType<typeof useInterview> 
   );
 }
 
-function CompletedView({
-  interview,
-}: {
-  interview: ReturnType<typeof useInterview>;
-}) {
-  const { session, reset } = interview;
-  if (!session) return null;
-
-  return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <InterviewSummaryCard session={session} />
-
-      <Card className="p-5">
-        <h2 className="mb-4 text-base font-semibold">Transcript</h2>
-        <ChatTranscript messages={session.messages} />
-      </Card>
-
-      <div className="flex justify-center">
-        <Button onClick={reset} variant="outline">
-          <RotateCcw aria-hidden />
-          Start a new interview
-        </Button>
-      </div>
-    </div>
-  );
-}

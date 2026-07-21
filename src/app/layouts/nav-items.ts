@@ -2,6 +2,7 @@ import {
   Bot,
   FileText,
   MessagesSquare,
+  Mic,
   User,
   type LucideIcon,
 } from 'lucide-react';
@@ -21,5 +22,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Resumes', to: ROUTES.resumes, icon: FileText },
   { label: 'Questions', to: ROUTES.questions, icon: MessagesSquare },
   { label: 'Mock Interview', to: ROUTES.mockInterview, icon: Bot },
+  { label: 'Voice Interview', to: ROUTES.voiceInterview, icon: Mic },
   { label: 'Profile', to: ROUTES.profile, icon: User },
 ];
