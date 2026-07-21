@@ -1,6 +1,8 @@
-import { RotateCcw } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { RotateCcw, Sparkles } from 'lucide-react';
 import type { InterviewSession } from '@/types/interview';
-import { Button } from '@/components/ui/button';
+import { paths } from '@/constants/routes';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { InterviewSummaryCard } from './interview-summary-card';
 import { ChatTranscript } from './chat-transcript';
@@ -22,7 +24,14 @@ export function InterviewOutcome({
         <h2 className="mb-4 text-base font-semibold">Transcript</h2>
         <ChatTranscript messages={session.messages} />
       </Card>
-      <div className="flex justify-center">
+      <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <Link
+          to={paths.interviewReview(session.id)}
+          className={buttonVariants()}
+        >
+          <Sparkles aria-hidden />
+          Get detailed feedback
+        </Link>
         <Button onClick={onRestart} variant="outline">
           <RotateCcw aria-hidden />
           {restartLabel}

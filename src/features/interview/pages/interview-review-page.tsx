@@ -6,6 +6,7 @@ import { Container } from '@/components/ui/container';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PageHeader } from '@/components/layout/page-header';
+import { FeedbackSection } from '@/features/feedback/components/feedback-section';
 import { useInterviewSession } from '../hooks/use-interview-history';
 import { InterviewSummaryCard } from '../components/interview-summary-card';
 import { ChatTranscript } from '../components/chat-transcript';
@@ -46,6 +47,7 @@ export function InterviewReviewPage() {
         ) : (
           <div className="mx-auto max-w-3xl space-y-6">
             <InterviewSummaryCard session={session} />
+            <FeedbackSection sessionId={session.id} />
             <Card className="p-5">
               <h2 className="mb-4 text-base font-semibold">Transcript</h2>
               <ChatTranscript messages={session.messages} />

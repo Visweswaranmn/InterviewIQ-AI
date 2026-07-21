@@ -5,6 +5,7 @@ import { atsHandlers } from './ats';
 import { questionHandlers } from './questions';
 import { bookmarkHandlers } from './bookmarks';
 import { interviewHandlers } from './interview';
+import { feedbackHandlers } from './feedback';
 
 /** Aggregated MSW handlers. Future feature modules append their handlers here. */
 export const handlers = [
@@ -15,4 +16,5 @@ export const handlers = [
   ...questionHandlers,
   ...bookmarkHandlers,
   ...interviewHandlers,
+  ...feedbackHandlers,
 ];
