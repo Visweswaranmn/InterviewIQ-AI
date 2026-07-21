@@ -4,7 +4,7 @@
  * live here instead. The API is intentionally minimal: get, getAll, put, delete.
  */
 const DB_NAME = 'interviewiq-mock';
-const DB_VERSION = 6;
+const DB_VERSION = 7;
 
 export const STORES = {
   resumes: 'resumes',
@@ -14,6 +14,7 @@ export const STORES = {
   bookmarks: 'bookmarks',
   interviews: 'interviews',
   feedback: 'feedback',
+  learningPlans: 'learning-plans',
 } as const;
 
 export type StoreName = (typeof STORES)[keyof typeof STORES];
@@ -52,6 +53,10 @@ function openDb(): Promise<IDBDatabase> {
       // Detailed feedback, keyed by the interview session id it evaluates.
       if (!db.objectStoreNames.contains(STORES.feedback)) {
         db.createObjectStore(STORES.feedback, { keyPath: 'sessionId' });
+      }
+      // One learning plan per user, keyed by user id.
+      if (!db.objectStoreNames.contains(STORES.learningPlans)) {
+        db.createObjectStore(STORES.learningPlans, { keyPath: 'userId' });
       }
     };
     request.onsuccess = () => resolve(request.result);

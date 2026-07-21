@@ -1,6 +1,7 @@
 import {
   Bot,
   FileText,
+  GraduationCap,
   MessagesSquare,
   Mic,
   User,
@@ -23,5 +24,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Questions', to: ROUTES.questions, icon: MessagesSquare },
   { label: 'Mock Interview', to: ROUTES.mockInterview, icon: Bot },
   { label: 'Voice Interview', to: ROUTES.voiceInterview, icon: Mic },
+  { label: 'Learning Plan', to: ROUTES.learningPlan, icon: GraduationCap },
   { label: 'Profile', to: ROUTES.profile, icon: User },
 ];
