@@ -1,5 +1,5 @@
 import type { LearningPlan } from '@/types/learning';
-import { idbGet, idbPut, STORES } from './idb';
+import { idbDelete, idbGet, idbPut, STORES } from './idb';
 
 /** Stored plan is keyed by user (one active plan each); never exposes userId. */
 export interface StoredLearningPlan extends LearningPlan {
@@ -36,5 +36,9 @@ export const learningDb = {
       ),
     };
     return this.save(updated);
+  },
+
+  remove(userId: string): Promise<undefined> {
+    return idbDelete(STORES.learningPlans, userId);
   },
 };

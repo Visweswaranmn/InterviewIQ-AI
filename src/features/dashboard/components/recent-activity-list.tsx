@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { useDateLocale } from '@/features/settings/hooks/use-date-locale';
 
 const ICONS: Record<ActivityType, typeof FileText> = {
   resume: FileText,
@@ -16,6 +17,8 @@ const ICONS: Record<ActivityType, typeof FileText> = {
 };
 
 export function RecentActivityList({ items }: { items: ActivityItem[] }) {
+  const locale = useDateLocale();
+
   return (
     <Card>
       <CardHeader>
@@ -44,7 +47,10 @@ export function RecentActivityList({ items }: { items: ActivityItem[] }) {
                       <p className="truncate text-sm font-medium">{item.title}</p>
                       <p className="text-xs text-muted-foreground">
                         {item.detail ? `${item.detail} · ` : ''}
-                        {formatDistanceToNow(new Date(item.at), { addSuffix: true })}
+                        {formatDistanceToNow(new Date(item.at), {
+                          addSuffix: true,
+                          locale,
+                        })}
                       </p>
                     </div>
                   </Link>

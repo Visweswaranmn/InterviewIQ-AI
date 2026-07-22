@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow, type Locale } from 'date-fns';
 import {
   Award,
   Bell,
@@ -12,6 +12,7 @@ import type { AppNotification, NotificationType } from '@/types/notification';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu } from '@/components/ui/dropdown-menu';
+import { useDateLocale } from '@/features/settings/hooks/use-date-locale';
 import {
   useMarkAllNotificationsRead,
   useMarkNotificationRead,
@@ -33,6 +34,7 @@ export function NotificationBell() {
 
   const items = data?.items ?? [];
   const unreadCount = data?.unreadCount ?? 0;
+  const locale = useDateLocale();
 
   return (
     <DropdownMenu
@@ -86,6 +88,7 @@ export function NotificationBell() {
                 <NotificationRow
                   key={notification.id}
                   notification={notification}
+                  locale={locale}
                   onOpen={() => {
                     if (!notification.read) markRead.mutate(notification.id);
                     close();
@@ -103,9 +106,11 @@ export function NotificationBell() {
 function NotificationRow({
   notification,
   onOpen,
+  locale,
 }: {
   notification: AppNotification;
   onOpen: () => void;
+  locale: Locale;
 }) {
   const Icon = ICONS[notification.type];
   return (
@@ -140,6 +145,7 @@ function NotificationRow({
           <p className="mt-1 text-xs text-muted-foreground">
             {formatDistanceToNow(new Date(notification.createdAt), {
               addSuffix: true,
+              locale,
             })}
           </p>
         </div>

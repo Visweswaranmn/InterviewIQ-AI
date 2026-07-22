@@ -54,6 +54,16 @@ export function Modal({
     if (dismissible) onClose();
   }, [dismissible, onClose]);
 
+  // Read the latest requestClose from a ref inside the effect below, rather
+  // than depending on it directly — callers very commonly pass an inline
+  // onClose (e.g. one that closes over local form state), which gets a new
+  // identity on every render. Depending on it directly would re-run the setup
+  // below on every keystroke inside the modal, re-stealing focus each time.
+  const requestCloseRef = useRef(requestClose);
+  useEffect(() => {
+    requestCloseRef.current = requestClose;
+  }, [requestClose]);
+
   // Scroll lock + focus management for the lifetime of the open dialog.
   useEffect(() => {
     if (!open) return;
@@ -71,7 +81,7 @@ export function Modal({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        requestClose();
+        requestCloseRef.current();
         return;
       }
       if (event.key !== 'Tab' || !panelRef.current) return;
@@ -101,7 +111,7 @@ export function Modal({
       document.body.style.overflow = overflow;
       previouslyFocused?.focus?.();
     };
-  }, [open, requestClose]);
+  }, [open]);
 
   return createPortal(
     <AnimatePresence>

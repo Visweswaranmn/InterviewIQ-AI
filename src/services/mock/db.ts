@@ -110,6 +110,13 @@ export const db = {
     return updated;
   },
 
+  remove(id: string): void {
+    write(
+      USERS_KEY,
+      this.listUsers().filter((u) => u.id !== id),
+    );
+  },
+
   createResetToken(userId: string, token: string, ttlMs: number): void {
     const tokens = read<Record<string, ResetToken>>(RESET_KEY, {});
     tokens[token] = { userId, expiresAt: Date.now() + ttlMs };

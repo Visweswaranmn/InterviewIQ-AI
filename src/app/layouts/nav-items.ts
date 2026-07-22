@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   MessagesSquare,
   Mic,
+  Settings,
   User,
   type LucideIcon,
 } from 'lucide-react';
@@ -28,4 +29,5 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Voice Interview', to: ROUTES.voiceInterview, icon: Mic },
   { label: 'Learning Plan', to: ROUTES.learningPlan, icon: GraduationCap },
   { label: 'Profile', to: ROUTES.profile, icon: User },
+  { label: 'Settings', to: ROUTES.settings, icon: Settings },
 ];

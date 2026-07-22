@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import type { Achievement } from '@/types/analytics';
 import type { InterviewSession } from '@/types/interview';
 import {
+  DEFAULT_NOTIFICATION_PREFERENCES,
+  type NotificationPreferences,
+} from '@/types/notification';
+import {
   EMPTY_SYNC_STATE,
   syncNotifications,
   type NotificationSyncInputs,
@@ -141,6 +145,79 @@ describe('syncNotifications', () => {
       planCompletionRate: 10,
     };
     expect(syncNotifications(inputs, EMPTY_SYNC_STATE).created).toHaveLength(0);
+  });
+
+  it('suppresses achievement_unlocked when disabled, but still tracks it as seen', () => {
+    const preferences: NotificationPreferences = {
+      ...DEFAULT_NOTIFICATION_PREFERENCES,
+      achievementUnlocks: false,
+    };
+    const { created, nextState } = syncNotifications(
+      { ...baseInputs, achievements: [achievement('first-interview', true)], preferences },
+      EMPTY_SYNC_STATE,
+    );
+    expect(created).toHaveLength(0);
+    // Tracked silently so re-enabling later doesn't dump a backlog.
+    expect(nextState.seenAchievementIds).toContain('first-interview');
+
+    const reEnabled = syncNotifications(
+      { ...baseInputs, achievements: [achievement('first-interview', true)] },
+      nextState,
+    );
+    expect(reEnabled.created).toHaveLength(0);
+  });
+
+  it('suppresses goal_completed when disabled, but still tracks it as notified', () => {
+    const preferences: NotificationPreferences = {
+      ...DEFAULT_NOTIFICATION_PREFERENCES,
+      goalCompletion: false,
+    };
+    const inputs: NotificationSyncInputs = {
+      ...baseInputs,
+      planId: 'plan_1',
+      planCreatedAt: '2026-07-01T00:00:00Z',
+      planCompletionRate: 100,
+      preferences,
+    };
+    const { created, nextState } = syncNotifications(inputs, EMPTY_SYNC_STATE);
+    expect(created).toHaveLength(0);
+    expect(nextState.notifiedPlanIds).toContain('plan_1');
+  });
+
+  it('suppresses interview_reminder when disabled', () => {
+    const preferences: NotificationPreferences = {
+      ...DEFAULT_NOTIFICATION_PREFERENCES,
+      interviewReminders: false,
+    };
+    const inputs: NotificationSyncInputs = {
+      ...baseInputs,
+      interviews: [interview('2026-07-15T00:00:00Z')],
+      preferences,
+    };
+    expect(syncNotifications(inputs, EMPTY_SYNC_STATE).created).toHaveLength(0);
+  });
+
+  it('suppresses learning_reminder when disabled', () => {
+    const preferences: NotificationPreferences = {
+      ...DEFAULT_NOTIFICATION_PREFERENCES,
+      learningReminders: false,
+    };
+    const inputs: NotificationSyncInputs = {
+      ...baseInputs,
+      planId: 'plan_1',
+      planCreatedAt: '2026-07-15T00:00:00Z',
+      planCompletionRate: 40,
+      preferences,
+    };
+    expect(syncNotifications(inputs, EMPTY_SYNC_STATE).created).toHaveLength(0);
+  });
+
+  it('defaults to all-enabled when no preferences are supplied', () => {
+    const { created } = syncNotifications(
+      { ...baseInputs, achievements: [achievement('first-interview', true)] },
+      EMPTY_SYNC_STATE,
+    );
+    expect(created).toHaveLength(1);
   });
 
   it('can emit multiple notification types in a single sync', () => {

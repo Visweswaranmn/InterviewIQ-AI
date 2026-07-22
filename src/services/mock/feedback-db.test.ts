@@ -45,4 +45,11 @@ describe('feedbackDb', () => {
     await feedbackDb.save({ ...makeFeedback(sessionId), overallScore: 85 });
     expect((await feedbackDb.getBySession(sessionId))?.overallScore).toBe(85);
   });
+
+  it('removes feedback by session id', async () => {
+    const sessionId = createId('int');
+    await feedbackDb.save(makeFeedback(sessionId));
+    await feedbackDb.remove(sessionId);
+    expect(await feedbackDb.getBySession(sessionId)).toBeUndefined();
+  });
 });

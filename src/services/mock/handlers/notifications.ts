@@ -10,6 +10,7 @@ import {
   type StoredNotification,
 } from '../notifications-db';
 import { notificationStateDb } from '../notification-state-db';
+import { settingsDb } from '../settings-db';
 import { authenticate, errorResponse, unauthorized, url } from '../shared';
 
 /** Run the deterministic generator, persist any new notifications, and return the full list. */
@@ -17,7 +18,10 @@ async function syncAndList(userId: string): Promise<NotificationsResponse> {
   const inputs = await loadAnalyticsInputs(userId);
   const now = new Date();
   const summary = buildAnalyticsSummary({ ...inputs, now });
-  const state = await notificationStateDb.getByUser(userId);
+  const [state, settings] = await Promise.all([
+    notificationStateDb.getByUser(userId),
+    settingsDb.getByUser(userId),
+  ]);
 
   const { created, nextState } = syncNotifications(
     {
@@ -27,6 +31,7 @@ async function syncAndList(userId: string): Promise<NotificationsResponse> {
       planCompletionRate: summary.stats.planCompletionRate,
       interviews: inputs.interviews,
       now,
+      preferences: settings.notificationPreferences,
     },
     state,
   );

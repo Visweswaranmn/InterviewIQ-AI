@@ -1,5 +1,5 @@
 import type { InterviewSession } from '@/types/interview';
-import { idbGet, idbGetAll, idbPut, STORES } from './idb';
+import { idbDelete, idbGet, idbGetAll, idbPut, STORES } from './idb';
 
 /** Stored session adds the owning user (never sent to the client). */
 export interface StoredInterview extends InterviewSession {
@@ -26,5 +26,9 @@ export const interviewDb = {
   async save(session: StoredInterview): Promise<StoredInterview> {
     await idbPut(STORES.interviews, session);
     return session;
+  },
+
+  remove(id: string): Promise<undefined> {
+    return idbDelete(STORES.interviews, id);
   },
 };

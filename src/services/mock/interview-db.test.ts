@@ -52,4 +52,11 @@ describe('interviewDb', () => {
   it('omits userId from public sessions', () => {
     expect('userId' in toPublicInterview(makeSession(userId))).toBe(false);
   });
+
+  it('removes a session by id', async () => {
+    const session = makeSession(userId);
+    await interviewDb.save(session);
+    await interviewDb.remove(session.id);
+    expect(await interviewDb.get(session.id)).toBeUndefined();
+  });
 });

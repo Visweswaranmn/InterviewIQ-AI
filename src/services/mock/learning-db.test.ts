@@ -70,4 +70,11 @@ describe('learningDb', () => {
     const userId = createId('usr');
     expect('userId' in toPublicPlan(makePlan(userId))).toBe(false);
   });
+
+  it('removes a user\'s plan', async () => {
+    const userId = createId('usr');
+    await learningDb.save(makePlan(userId));
+    await learningDb.remove(userId);
+    expect(await learningDb.getByUser(userId)).toBeUndefined();
+  });
 });

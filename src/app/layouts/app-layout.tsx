@@ -6,6 +6,7 @@ import { Logo } from '@/components/brand/logo';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { NotificationBell } from '@/features/notifications/components/notification-bell';
+import { SettingsEffects } from '@/features/settings/components/settings-effects';
 import { AppSidebar } from './app-sidebar';
 import { UserMenu } from './user-menu';
 
@@ -24,6 +25,8 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-screen bg-muted/20">
+      <SettingsEffects />
+
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r bg-card lg:block">
         <AppSidebar />

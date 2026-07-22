@@ -1,7 +1,11 @@
 import { differenceInCalendarDays, format } from 'date-fns';
 import type { Achievement } from '@/types/analytics';
 import type { InterviewSession } from '@/types/interview';
-import type { NotificationType } from '@/types/notification';
+import {
+  DEFAULT_NOTIFICATION_PREFERENCES,
+  type NotificationPreferences,
+  type NotificationType,
+} from '@/types/notification';
 
 /** Persisted per-user dedup state so reminders/unlocks fire at most once. */
 export interface NotificationSyncState {
@@ -25,6 +29,8 @@ export interface NotificationSyncInputs {
   planCompletionRate: number | null;
   interviews: InterviewSession[];
   now: Date;
+  /** Defaults to all-enabled when omitted. */
+  preferences?: NotificationPreferences;
 }
 
 export interface NewNotification {
@@ -54,17 +60,23 @@ export function syncNotifications(
 ): NotificationSyncResult {
   const created: NewNotification[] = [];
   const today = format(inputs.now, 'yyyy-MM-dd');
+  const preferences = inputs.preferences ?? DEFAULT_NOTIFICATION_PREFERENCES;
 
+  // Achievements and goal completion are one-time "have I told them about X?"
+  // checks, so dedup state keeps advancing even while muted — otherwise
+  // re-enabling the category would dump a backlog of everything missed.
   const seenAchievementIds = new Set(state.seenAchievementIds);
   for (const achievement of inputs.achievements) {
     if (achievement.unlocked && !seenAchievementIds.has(achievement.id)) {
       seenAchievementIds.add(achievement.id);
-      created.push({
-        type: 'achievement_unlocked',
-        title: `Achievement unlocked: ${achievement.title}`,
-        message: achievement.description,
-        href: '/app',
-      });
+      if (preferences.achievementUnlocks) {
+        created.push({
+          type: 'achievement_unlocked',
+          title: `Achievement unlocked: ${achievement.title}`,
+          message: achievement.description,
+          href: '/app',
+        });
+      }
     }
   }
 
@@ -75,36 +87,43 @@ export function syncNotifications(
     !notifiedPlanIds.has(inputs.planId)
   ) {
     notifiedPlanIds.add(inputs.planId);
-    created.push({
-      type: 'goal_completed',
-      title: 'Learning plan complete!',
-      message: "You've finished every task in your learning plan. Great work.",
-      href: '/app/learning-plan',
-    });
+    if (preferences.goalCompletion) {
+      created.push({
+        type: 'goal_completed',
+        title: 'Learning plan complete!',
+        message: "You've finished every task in your learning plan. Great work.",
+        href: '/app/learning-plan',
+      });
+    }
   }
 
+  // Reminders are re-evaluated fresh from current elapsed time each day, so
+  // when muted we simply skip the check entirely rather than tracking state.
   let lastInterviewReminderDate = state.lastInterviewReminderDate;
-  const lastInterview = [...inputs.interviews].sort((a, b) =>
-    b.completedAt.localeCompare(a.completedAt),
-  )[0];
-  if (lastInterview && state.lastInterviewReminderDate !== today) {
-    const daysSince = differenceInCalendarDays(
-      inputs.now,
-      new Date(lastInterview.completedAt),
-    );
-    if (daysSince >= INTERVIEW_REMINDER_AFTER_DAYS) {
-      lastInterviewReminderDate = today;
-      created.push({
-        type: 'interview_reminder',
-        title: 'Time for another mock interview?',
-        message: `It's been ${daysSince} days since your last practice session — keep your momentum going.`,
-        href: '/app/mock-interview',
-      });
+  if (preferences.interviewReminders) {
+    const lastInterview = [...inputs.interviews].sort((a, b) =>
+      b.completedAt.localeCompare(a.completedAt),
+    )[0];
+    if (lastInterview && state.lastInterviewReminderDate !== today) {
+      const daysSince = differenceInCalendarDays(
+        inputs.now,
+        new Date(lastInterview.completedAt),
+      );
+      if (daysSince >= INTERVIEW_REMINDER_AFTER_DAYS) {
+        lastInterviewReminderDate = today;
+        created.push({
+          type: 'interview_reminder',
+          title: 'Time for another mock interview?',
+          message: `It's been ${daysSince} days since your last practice session — keep your momentum going.`,
+          href: '/app/mock-interview',
+        });
+      }
     }
   }
 
   let lastLearningReminderDate = state.lastLearningReminderDate;
   if (
+    preferences.learningReminders &&
     inputs.planId &&
     inputs.planCreatedAt &&
     inputs.planCompletionRate !== null &&

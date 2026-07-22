@@ -22,12 +22,11 @@ InterviewIQ AI helps candidates prepare end-to-end for job interviews:
 - **Scored feedback** — communication, technical accuracy, and confidence, with a plan to improve.
 - **Learning plans & analytics** — turn weak areas into a trackable roadmap.
 
-> **Build status:** This project is built incrementally, one module at a time.
-> **Foundation** and **Modules 1–12** (Landing Page, Authentication, Resume
-> Upload & Management, AI Resume Analysis, ATS Resume Score, AI Question
-> Generator, AI Mock Interview, Voice Interview, AI Feedback, Learning Plan,
-> Analytics Dashboard, Notifications) are complete. See the
-> [roadmap](#-module-roadmap).
+> **Build status:** Complete. **Foundation** and all **13 modules** (Landing
+> Page, Authentication, Resume Upload & Management, AI Resume Analysis, ATS
+> Resume Score, AI Question Generator, AI Mock Interview, Voice Interview, AI
+> Feedback, Learning Plan, Analytics Dashboard, Notifications, Settings) are
+> implemented. See the [roadmap](#-module-roadmap).
 
 ### Try it
 
@@ -172,8 +171,13 @@ src/
 │   │   ├── api/          #     Notifications endpoint wrappers
 │   │   ├── components/   #     Notification bell + panel
 │   │   └── hooks/        #     Polling query + mark-read mutations
+│   ├── settings/         #   Module 13 — settings
+│   │   ├── api/          #     Settings endpoint wrappers
+│   │   ├── components/   #     Appearance, language, notifications,
+│   │   │                 #     account, security, danger-zone cards
+│   │   └── hooks/        #     Settings query/mutations, date-locale hook
 │   └── errors/           #   404 / error pages
-├── lib/                  # Utilities (cn, env validation, helpers)
+├── lib/                  # Utilities (cn, env validation, locale, helpers)
 ├── services/             # Cross-feature services
 │   ├── ai/               #   AI provider abstraction (Gemini / mock)
 │   ├── api/              #   Typed HTTP client + error model
@@ -230,7 +234,7 @@ Zod (see [`src/lib/env.ts`](src/lib/env.ts)). A misconfigured `.env` fails loudl
 | 10 | Learning Plan | ✅ Complete |
 | 11 | Analytics Dashboard | ✅ Complete |
 | 12 | Notifications | ✅ Complete |
-| 13 | Settings | ⏳ Planned |
+| 13 | Settings | ✅ Complete |
 
 ## 🚢 Deployment
 

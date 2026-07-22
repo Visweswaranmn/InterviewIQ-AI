@@ -22,9 +22,7 @@ export const ROUTES = {
   /** Route pattern; build with `paths.interviewReview(id)`. */
   interviewReview: '/app/mock-interview/:id',
   voiceInterview: '/app/voice-interview',
-  feedback: '/app/feedback',
   learningPlan: '/app/learning-plan',
-  analytics: '/app/analytics',
   settings: '/app/settings',
   profile: '/app/profile',
 } as const;

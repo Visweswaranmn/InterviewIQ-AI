@@ -69,4 +69,17 @@ describe('notificationsDb', () => {
     const userId = createId('usr');
     expect('userId' in toPublicNotification(makeNotification(userId))).toBe(false);
   });
+
+  it('removes every notification for a user, leaving others untouched', async () => {
+    const userId = createId('usr');
+    const otherUserId = createId('usr');
+    await notificationsDb.save(makeNotification(userId));
+    await notificationsDb.save(makeNotification(userId));
+    await notificationsDb.save(makeNotification(otherUserId));
+
+    await notificationsDb.removeAllForUser(userId);
+
+    expect(await notificationsDb.listByUser(userId)).toHaveLength(0);
+    expect(await notificationsDb.listByUser(otherUserId)).toHaveLength(1);
+  });
 });
