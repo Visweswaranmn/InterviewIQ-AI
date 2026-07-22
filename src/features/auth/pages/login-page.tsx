@@ -56,6 +56,7 @@ export function LoginPage() {
 
   return (
     <>
+      <title>Sign in · InterviewIQ AI</title>
       <AuthHeader
         title="Welcome back"
         subtitle="Sign in to continue preparing for your interviews."

@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn, scoreBand } from '@/lib/utils';
 
 interface ScoreRingProps {
   /** 0–100. */
@@ -11,12 +11,11 @@ interface ScoreRingProps {
   className?: string;
 }
 
-/** Map a score to a semantic color band. */
-function toneFor(value: number): string {
-  if (value >= 75) return 'text-success';
-  if (value >= 50) return 'text-warning';
-  return 'text-destructive';
-}
+const TEXT_TONE = {
+  success: 'text-success',
+  warning: 'text-warning',
+  destructive: 'text-destructive',
+} as const;
 
 /**
  * Circular score gauge. The colored arc length encodes the value and its hue
@@ -34,7 +33,7 @@ export function ScoreRing({
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (clamped / 100) * circumference;
-  const tone = toneFor(clamped);
+  const tone = TEXT_TONE[scoreBand(clamped)];
 
   return (
     <div

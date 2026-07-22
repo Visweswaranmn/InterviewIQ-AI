@@ -6,13 +6,14 @@ import {
   Flame,
   Gauge,
   MessageCircle,
+  RotateCcw,
   Sparkles,
 } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { Container } from '@/components/ui/container';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { buttonVariants } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { PageHeader } from '@/components/layout/page-header';
 import { useAnalyticsSummary } from '../hooks/use-analytics-summary';
 import { StatTile } from '../components/stat-tile';
@@ -25,7 +26,7 @@ import { RecentActivityList } from '../components/recent-activity-list';
 import { AchievementsGrid } from '../components/achievements-grid';
 
 export function DashboardPage() {
-  const { data: summary, isLoading } = useAnalyticsSummary();
+  const { data: summary, isLoading, isError, refetch } = useAnalyticsSummary();
 
   return (
     <>
@@ -36,8 +37,10 @@ export function DashboardPage() {
       />
 
       <Container className="space-y-6 py-8">
-        {isLoading || !summary ? (
+        {isLoading ? (
           <DashboardSkeleton />
+        ) : isError || !summary ? (
+          <DashboardError onRetry={() => refetch()} />
         ) : summary.recentActivity.length === 0 ? (
           <GettingStarted />
         ) : (
@@ -105,6 +108,22 @@ export function DashboardPage() {
         )}
       </Container>
     </>
+  );
+}
+
+function DashboardError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <Card>
+      <CardContent className="flex flex-col items-center justify-center gap-4 py-16 text-center">
+        <p className="text-muted-foreground">
+          We couldn't load your dashboard. Please try again.
+        </p>
+        <Button variant="outline" onClick={onRetry}>
+          <RotateCcw aria-hidden />
+          Retry
+        </Button>
+      </CardContent>
+    </Card>
   );
 }
 

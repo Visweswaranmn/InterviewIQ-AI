@@ -1,6 +1,6 @@
 import { Briefcase, Check, X } from 'lucide-react';
 import { ATS_DIMENSION_META, type AtsScore } from '@/types/ats';
-import { cn } from '@/lib/utils';
+import { cn, scoreBand } from '@/lib/utils';
 import {
   Card,
   CardContent,
@@ -105,10 +105,14 @@ function DimensionBreakdown({ score }: { score: AtsScore }) {
   );
 }
 
+const BAR_TONE = {
+  success: 'bg-success',
+  warning: 'bg-warning',
+  destructive: 'bg-destructive',
+} as const;
+
 function barTone(score: number): string {
-  if (score >= 75) return 'bg-success';
-  if (score >= 50) return 'bg-warning';
-  return 'bg-destructive';
+  return BAR_TONE[scoreBand(score)];
 }
 
 function MatchCard({

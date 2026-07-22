@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Bookmark } from 'lucide-react';
+import { ArrowLeft, Bookmark, RotateCcw } from 'lucide-react';
 import type { QuestionCategory } from '@/types/question';
 import { ROUTES } from '@/constants/routes';
 import { cn } from '@/lib/utils';
 import { Container } from '@/components/ui/container';
-import { buttonVariants } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PageHeader } from '@/components/layout/page-header';
@@ -14,7 +14,7 @@ import { QuestionCard } from '../components/question-card';
 import { useBookmarks, useRemoveBookmark } from '../hooks/use-bookmarks';
 
 export function SavedQuestionsPage() {
-  const { data: bookmarks, isLoading } = useBookmarks();
+  const { data: bookmarks, isLoading, isError, refetch } = useBookmarks();
   const removeBookmark = useRemoveBookmark();
   const [filter, setFilter] = useState<QuestionCategory | 'all'>('all');
 
@@ -45,6 +45,8 @@ export function SavedQuestionsPage() {
       <Container className="space-y-6 py-8">
         {isLoading ? (
           <SavedSkeleton />
+        ) : isError ? (
+          <LoadError onRetry={() => refetch()} />
         ) : (bookmarks?.length ?? 0) === 0 ? (
           <EmptyState />
         ) : (
@@ -97,6 +99,20 @@ function EmptyState() {
       <Link to={ROUTES.questions} className={buttonVariants()}>
         Generate questions
       </Link>
+    </Card>
+  );
+}
+
+function LoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <Card className="flex flex-col items-center gap-4 py-16 text-center">
+      <p className="text-muted-foreground">
+        We couldn't load your saved questions. Please try again.
+      </p>
+      <Button variant="outline" onClick={onRetry}>
+        <RotateCcw aria-hidden />
+        Retry
+      </Button>
     </Card>
   );
 }

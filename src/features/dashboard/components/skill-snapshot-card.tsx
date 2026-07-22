@@ -1,6 +1,6 @@
 import { Minus, TrendingDown, TrendingUp } from 'lucide-react';
 import type { SkillSnapshotPoint } from '@/types/analytics';
-import { cn } from '@/lib/utils';
+import { cn, scoreBand } from '@/lib/utils';
 import {
   Card,
   CardContent,
@@ -8,10 +8,14 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 
+const BAR_TONE = {
+  success: 'bg-success',
+  warning: 'bg-warning',
+  destructive: 'bg-destructive',
+} as const;
+
 function barTone(score: number): string {
-  if (score >= 75) return 'bg-success';
-  if (score >= 55) return 'bg-warning';
-  return 'bg-destructive';
+  return BAR_TONE[scoreBand(score)];
 }
 
 function DeltaBadge({ delta }: { delta: number }) {

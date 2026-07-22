@@ -68,12 +68,17 @@ export function InterviewSetupForm({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label>Experience level</Label>
-              <Select options={EXPERIENCE_META} {...register('experienceLevel')} />
+              <Label htmlFor="interview-experience-level">Experience level</Label>
+              <Select
+                id="interview-experience-level"
+                options={EXPERIENCE_META}
+                {...register('experienceLevel')}
+              />
             </div>
             <div className="space-y-1.5">
-              <Label>Number of questions</Label>
+              <Label htmlFor="interview-question-count">Number of questions</Label>
               <Select
+                id="interview-question-count"
                 options={COUNT_OPTIONS.map((n) => ({
                   value: String(n),
                   label: `${n} questions`,

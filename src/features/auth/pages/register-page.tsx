@@ -42,6 +42,7 @@ export function RegisterPage() {
 
   return (
     <>
+      <title>Create your account · InterviewIQ AI</title>
       <AuthHeader
         title="Create your account"
         subtitle="Start practicing in minutes — no credit card required."

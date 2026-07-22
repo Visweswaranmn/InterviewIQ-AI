@@ -30,6 +30,7 @@ export function ForgotPasswordPage() {
     const resetLink = `${ROUTES.resetPassword}?token=${forgotPassword.data.devResetToken}`;
     return (
       <div className="text-center">
+        <title>Check your inbox · InterviewIQ AI</title>
         <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-success/10 text-success">
           <MailCheck className="size-7" aria-hidden />
         </span>
@@ -61,6 +62,7 @@ export function ForgotPasswordPage() {
 
   return (
     <>
+      <title>Forgot password · InterviewIQ AI</title>
       <AuthHeader
         title="Forgot password?"
         subtitle="Enter your email and we'll send you a link to reset it."

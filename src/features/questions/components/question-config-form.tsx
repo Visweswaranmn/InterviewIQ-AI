@@ -80,17 +80,22 @@ export function QuestionConfigForm({
           />
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Field label="Experience level">
-              <Select options={EXPERIENCE_META} {...register('experienceLevel')} />
-            </Field>
-            <Field label="Company type">
-              <Select options={COMPANY_META} {...register('companyType')} />
-            </Field>
-            <Field label="Difficulty">
-              <Select options={DIFFICULTY_META} {...register('difficulty')} />
-            </Field>
-            <Field label="How many">
+            <Field label="Experience level" id="experience-level">
               <Select
+                id="experience-level"
+                options={EXPERIENCE_META}
+                {...register('experienceLevel')}
+              />
+            </Field>
+            <Field label="Company type" id="company-type">
+              <Select id="company-type" options={COMPANY_META} {...register('companyType')} />
+            </Field>
+            <Field label="Difficulty" id="difficulty">
+              <Select id="difficulty" options={DIFFICULTY_META} {...register('difficulty')} />
+            </Field>
+            <Field label="How many" id="question-count">
+              <Select
+                id="question-count"
                 options={QUESTION_COUNTS.map((n) => ({
                   value: String(n),
                   label: `${n} questions`,
@@ -164,16 +169,19 @@ export function QuestionConfigForm({
 
 function Field({
   label,
+  id,
   error,
   children,
 }: {
   label: string;
+  /** Pairs the label with a single form control's `id` via `htmlFor`. */
+  id?: string;
   error?: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="space-y-1.5">
-      <Label>{label}</Label>
+      <Label htmlFor={id}>{label}</Label>
       {children}
       {error && <p className="text-xs font-medium text-destructive">{error}</p>}
     </div>

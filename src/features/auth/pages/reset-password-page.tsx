@@ -31,6 +31,7 @@ export function ResetPasswordPage() {
   if (!token) {
     return (
       <>
+        <title>Invalid reset link · InterviewIQ AI</title>
         <AuthHeader
           title="Invalid reset link"
           subtitle="This link is missing its reset token or has already been used."
@@ -62,6 +63,7 @@ export function ResetPasswordPage() {
 
   return (
     <>
+      <title>Reset password · InterviewIQ AI</title>
       <AuthHeader
         title="Set a new password"
         subtitle="Choose a strong password you haven't used before."

@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { RotateCcw } from 'lucide-react';
 import type { LearningPlanConfig } from '@/types/learning';
 import { getErrorMessage } from '@/services/api/errors';
 import { Container } from '@/components/ui/container';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { PageHeader } from '@/components/layout/page-header';
@@ -16,7 +19,7 @@ import { WeeklySection } from '../components/weekly-section';
 import { RecommendedTopics } from '../components/recommended-topics';
 
 export function LearningPlanPage() {
-  const { data: plan, isLoading } = useLearningPlan();
+  const { data: plan, isLoading, isError, refetch } = useLearningPlan();
   const generate = useGeneratePlan();
   const [confirmRegenerate, setConfirmRegenerate] = useState(false);
 
@@ -41,6 +44,8 @@ export function LearningPlanPage() {
       <Container className="py-8">
         {isLoading ? (
           <PlanSkeleton />
+        ) : isError ? (
+          <LoadError onRetry={() => refetch()} />
         ) : !plan ? (
           <div className="mx-auto max-w-2xl">
             <PlanSetupForm
@@ -81,6 +86,22 @@ export function LearningPlanPage() {
         isLoading={generate.isPending}
       />
     </>
+  );
+}
+
+function LoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <Card className="mx-auto max-w-2xl">
+      <CardContent className="flex flex-col items-center gap-4 py-16 text-center">
+        <p className="text-muted-foreground">
+          We couldn't load your learning plan. Please try again.
+        </p>
+        <Button variant="outline" onClick={onRetry}>
+          <RotateCcw aria-hidden />
+          Retry
+        </Button>
+      </CardContent>
+    </Card>
   );
 }
 

@@ -58,3 +58,17 @@ export function createId(prefix = 'id'): string {
   }
   return `${prefix}_${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
 }
+
+export type ScoreBand = 'success' | 'warning' | 'destructive';
+
+/**
+ * Maps a 0–100 score to a semantic color band. Single source of truth for
+ * every score display in the app (score rings, bar charts, dimension lists) —
+ * consuming components pair this with their own `text-*`/`bg-*` lookup so the
+ * literal Tailwind class names stay statically analyzable.
+ */
+export function scoreBand(score: number): ScoreBand {
+  if (score >= 75) return 'success';
+  if (score >= 50) return 'warning';
+  return 'destructive';
+}

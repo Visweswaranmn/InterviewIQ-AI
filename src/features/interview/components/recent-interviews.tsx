@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, Clock } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { paths } from '@/constants/routes';
-import { cn, formatDuration } from '@/lib/utils';
+import { cn, formatDuration, scoreBand } from '@/lib/utils';
 import {
   Card,
   CardContent,
@@ -12,12 +12,11 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import { useInterviewHistory } from '../hooks/use-interview-history';
 
-/** Small score band color, matching the ScoreRing thresholds. */
-function scoreTone(score: number): string {
-  if (score >= 75) return 'text-success';
-  if (score >= 50) return 'text-warning';
-  return 'text-destructive';
-}
+const TEXT_TONE = {
+  success: 'text-success',
+  warning: 'text-warning',
+  destructive: 'text-destructive',
+} as const;
 
 export function RecentInterviews() {
   const { data, isLoading } = useInterviewHistory();
@@ -43,7 +42,7 @@ export function RecentInterviews() {
                 <span
                   className={cn(
                     'text-lg font-bold tabular-nums',
-                    scoreTone(session.summary.overallScore),
+                    TEXT_TONE[scoreBand(session.summary.overallScore)],
                   )}
                 >
                   {session.summary.overallScore}

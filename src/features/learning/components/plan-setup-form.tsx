@@ -77,12 +77,17 @@ export function PlanSetupForm({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label>Experience level</Label>
-              <Select options={EXPERIENCE_META} {...register('experienceLevel')} />
+              <Label htmlFor="plan-experience-level">Experience level</Label>
+              <Select
+                id="plan-experience-level"
+                options={EXPERIENCE_META}
+                {...register('experienceLevel')}
+              />
             </div>
             <div className="space-y-1.5">
-              <Label>Plan length</Label>
+              <Label htmlFor="plan-duration-weeks">Plan length</Label>
               <Select
+                id="plan-duration-weeks"
                 options={[1, 2, 3, 4].map((n) => ({
                   value: String(n),
                   label: `${n} week${n === 1 ? '' : 's'}`,

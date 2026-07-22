@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Loader2, RefreshCw } from 'lucide-react';
+import { ArrowLeft, Loader2, RefreshCw, RotateCcw } from 'lucide-react';
 import { format } from 'date-fns';
 import { ROUTES } from '@/constants/routes';
-import { getErrorMessage } from '@/services/api/errors';
+import { getErrorMessage, isApiError } from '@/services/api/errors';
 import { Container } from '@/components/ui/container';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -25,6 +25,9 @@ export function AtsScorePage() {
   const resume = resumeQuery.data;
   const score = scoreQuery.data;
   const isReady = !resumeQuery.isLoading && !scoreQuery.isLoading;
+  const resumeNotFound =
+    isApiError(resumeQuery.error) && resumeQuery.error.status === 404;
+  const resumeLoadFailed = resumeQuery.isError && !resumeNotFound;
 
   const handleGenerate = (jobDescription?: string) => {
     generate.mutate(
@@ -71,6 +74,8 @@ export function AtsScorePage() {
       <Container className="py-8">
         {!isReady ? (
           <AtsSkeleton />
+        ) : resumeLoadFailed ? (
+          <LoadError onRetry={() => resumeQuery.refetch()} />
         ) : !resume ? (
           <NotFound />
         ) : (
@@ -143,6 +148,20 @@ function NotFound() {
         <ArrowLeft className="mr-1 inline size-4" aria-hidden />
         Back to resumes
       </Link>
+    </div>
+  );
+}
+
+function LoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div className="flex flex-col items-center gap-4 py-16 text-center">
+      <p className="text-muted-foreground">
+        We couldn't load this resume. Please try again.
+      </p>
+      <Button variant="outline" onClick={onRetry}>
+        <RotateCcw aria-hidden />
+        Retry
+      </Button>
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, RefreshCw } from 'lucide-react';
+import { ArrowLeft, RefreshCw, RotateCcw } from 'lucide-react';
 import { format } from 'date-fns';
 import { ROUTES } from '@/constants/routes';
-import { getErrorMessage } from '@/services/api/errors';
+import { getErrorMessage, isApiError } from '@/services/api/errors';
 import { Container } from '@/components/ui/container';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -33,6 +33,9 @@ export function ResumeAnalysisPage() {
   const resume = resumeQuery.data;
   const analysis = analysisQuery.data;
   const isReady = !resumeQuery.isLoading && !analysisQuery.isLoading;
+  const resumeNotFound =
+    isApiError(resumeQuery.error) && resumeQuery.error.status === 404;
+  const resumeLoadFailed = resumeQuery.isError && !resumeNotFound;
 
   return (
     <>
@@ -69,6 +72,8 @@ export function ResumeAnalysisPage() {
       <Container className="py-8">
         {!isReady ? (
           <AnalysisSkeleton />
+        ) : resumeLoadFailed ? (
+          <LoadError onRetry={() => resumeQuery.refetch()} />
         ) : !resume ? (
           <NotFound />
         ) : run.isPending ? (
@@ -113,6 +118,20 @@ function NotFound() {
         <ArrowLeft className="mr-1 inline size-4" aria-hidden />
         Back to resumes
       </Link>
+    </div>
+  );
+}
+
+function LoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div className="flex flex-col items-center gap-4 py-16 text-center">
+      <p className="text-muted-foreground">
+        We couldn't load this resume. Please try again.
+      </p>
+      <Button variant="outline" onClick={onRetry}>
+        <RotateCcw aria-hidden />
+        Retry
+      </Button>
     </div>
   );
 }

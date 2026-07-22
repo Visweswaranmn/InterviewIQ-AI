@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cn, clamp, formatBytes, getInitials } from './utils';
+import { cn, clamp, formatBytes, getInitials, scoreBand } from './utils';
 
 describe('cn', () => {
   it('merges class names and resolves Tailwind conflicts', () => {
@@ -34,5 +34,16 @@ describe('getInitials', () => {
     expect(getInitials('cher')).toBe('C');
     expect(getInitials('  ')).toBe('?');
     expect(getInitials('Jean Luc Picard')).toBe('JP');
+  });
+});
+
+describe('scoreBand', () => {
+  it('bands scores consistently — the single source of truth for every score display', () => {
+    expect(scoreBand(100)).toBe('success');
+    expect(scoreBand(75)).toBe('success');
+    expect(scoreBand(74)).toBe('warning');
+    expect(scoreBand(50)).toBe('warning');
+    expect(scoreBand(49)).toBe('destructive');
+    expect(scoreBand(0)).toBe('destructive');
   });
 });

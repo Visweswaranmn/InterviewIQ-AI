@@ -7,6 +7,7 @@ import { buttonVariants } from '@/components/ui/button';
 export function NotFoundPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
+      <title>Page not found · InterviewIQ AI</title>
       <span className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
         <Compass className="size-8" aria-hidden />
       </span>
