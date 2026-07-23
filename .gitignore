@@ -28,3 +28,8 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+.env*
+# ...but the template belongs in the repo — it documents the required vars.
+!.env.example
