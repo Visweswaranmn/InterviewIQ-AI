@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '@/test/utils';
 import { LoginPage } from './login-page';
@@ -36,17 +36,13 @@ describe('LoginPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('fills the demo credentials on request', async () => {
-    const user = userEvent.setup();
+  it('offers a one-click demo login', async () => {
     renderWithProviders(<LoginPage />, { route: '/login' });
 
-    await user.click(screen.getByRole('button', { name: /try the demo account/i }));
-
-    await waitFor(() => {
-      expect(screen.getByLabelText(/email/i)).toHaveValue(
-        'demo@interviewiq.ai',
-      );
-    });
+    const demo = screen.getByRole('button', { name: /demo login/i });
+    expect(demo).toBeInTheDocument();
+    // It signs in directly rather than prefilling, so the form stays untouched.
+    expect(screen.getByLabelText(/email/i)).toHaveValue('');
   });
 
   it('toggles password visibility', async () => {

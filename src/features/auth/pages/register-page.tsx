@@ -11,6 +11,7 @@ import { registerSchema, type RegisterValues } from '../schemas';
 import { useRegister } from '../hooks/use-auth-mutations';
 import { applyFieldErrors } from '../utils';
 import { AuthHeader } from '../components/auth-header';
+import { DemoLoginButton } from '../components/demo-login-button';
 
 export function RegisterPage() {
   const registerMutation = useRegister();
@@ -47,6 +48,16 @@ export function RegisterPage() {
         title="Create your account"
         subtitle="Start practicing in minutes — no credit card required."
       />
+
+      <DemoLoginButton />
+
+      <div className="my-5 flex items-center gap-3">
+        <span className="h-px flex-1 bg-border" />
+        <span className="text-xs text-muted-foreground">
+          or create your own account
+        </span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
 
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         {rootError && <Alert variant="error">{rootError}</Alert>}

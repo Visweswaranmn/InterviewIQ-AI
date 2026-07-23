@@ -1,4 +1,5 @@
 import type { User } from '@/types/user';
+import { DEMO_ACCOUNT } from '@/constants/demo';
 import { hashPassword } from './password';
 
 // Tiny localStorage-backed "database" for the mock backend — persists users
@@ -61,16 +62,16 @@ export async function ensureSeeded(): Promise<void> {
   seeded = true;
 
   const users = read<StoredUser[]>(USERS_KEY, []);
-  if (users.some((u) => u.email === 'demo@interviewiq.ai')) return;
+  if (users.some((u) => u.email === DEMO_ACCOUNT.email)) return;
 
   users.push({
     id: 'usr_demo',
-    name: 'Demo Candidate',
-    email: 'demo@interviewiq.ai',
-    headline: 'Aspiring Senior Frontend Engineer',
-    avatarColor: avatarColorFor('demo@interviewiq.ai'),
+    name: DEMO_ACCOUNT.name,
+    email: DEMO_ACCOUNT.email,
+    headline: DEMO_ACCOUNT.headline,
+    avatarColor: avatarColorFor(DEMO_ACCOUNT.email),
     createdAt: new Date().toISOString(),
-    passwordHash: await hashPassword('demo1234'),
+    passwordHash: await hashPassword(DEMO_ACCOUNT.password),
   });
   write(USERS_KEY, users);
 }

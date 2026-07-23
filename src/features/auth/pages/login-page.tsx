@@ -12,6 +12,7 @@ import { loginSchema, type LoginValues } from '../schemas';
 import { useLogin } from '../hooks/use-auth-mutations';
 import { applyFieldErrors } from '../utils';
 import { AuthHeader } from '../components/auth-header';
+import { DemoLoginButton } from '../components/demo-login-button';
 
 interface LocationState {
   from?: { pathname: string };
@@ -28,7 +29,6 @@ export function LoginPage() {
     register,
     handleSubmit,
     setError,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
@@ -49,11 +49,6 @@ export function LoginPage() {
     }
   });
 
-  const fillDemo = () => {
-    setValue('email', 'demo@interviewiq.ai');
-    setValue('password', 'demo1234');
-  };
-
   return (
     <>
       <title>Sign in · InterviewIQ AI</title>
@@ -62,18 +57,15 @@ export function LoginPage() {
         subtitle="Sign in to continue preparing for your interviews."
       />
 
-      <Alert variant="info" className="mb-5">
-        <span className="text-xs">
-          <button
-            type="button"
-            onClick={fillDemo}
-            className="font-semibold text-primary underline-offset-2 hover:underline"
-          >
-            Try the demo account
-          </button>{' '}
-          — demo@interviewiq.ai / demo1234
+      <DemoLoginButton />
+
+      <div className="my-5 flex items-center gap-3">
+        <span className="h-px flex-1 bg-border" />
+        <span className="text-xs text-muted-foreground">
+          or sign in with your account
         </span>
-      </Alert>
+        <span className="h-px flex-1 bg-border" />
+      </div>
 
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         {rootError && <Alert variant="error">{rootError}</Alert>}
