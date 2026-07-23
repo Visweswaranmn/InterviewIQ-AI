@@ -1,9 +1,6 @@
 import { cn } from '@/lib/utils';
 
-/**
- * Content placeholder shown while data loads. Uses a shimmer sweep rather than
- * a bare pulse so long lists feel intentional instead of broken.
- */
+// Loading placeholder. Shimmer sweep instead of a plain pulse.
 export function Skeleton({
   className,
   ...props

@@ -6,15 +6,12 @@ function getRecognition(): SpeechRecognitionConstructor | undefined {
 }
 
 interface UseSpeechRecognitionOptions {
-  /** Called with each newly finalized chunk of transcript. */
-  onFinalTranscript?: (text: string) => void;
+  onFinalTranscript?: (text: string) => void; // fires per finalized chunk
 }
 
-/**
- * Speech-to-text via the Web Speech API. Exposes the interim (in-progress)
- * transcript live, and streams finalized chunks to `onFinalTranscript` so the
- * caller owns the authoritative answer text (and can edit it).
- */
+// Speech-to-text on the Web Speech API. The interim transcript is exposed live
+// for display, while finalized chunks go out through onFinalTranscript — the
+// caller holds the real answer text so the user can still edit it.
 export function useSpeechRecognition({
   onFinalTranscript,
 }: UseSpeechRecognitionOptions = {}) {

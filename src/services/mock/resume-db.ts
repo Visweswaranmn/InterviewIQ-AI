@@ -1,7 +1,7 @@
 import type { Resume, ResumeVersion } from '@/types/resume';
 import { idbDelete, idbGet, idbGetAll, idbPut, STORES } from './idb';
 
-/** Stored shape adds the owning user; the client never sees `userId`. */
+// Stored shape carries the owner; userId never leaves the server.
 export interface StoredResume extends Resume {
   userId: string;
 }
@@ -11,7 +11,7 @@ interface ResumeFileRecord {
   blob: Blob;
 }
 
-/** Strip internal fields before a resume crosses the network boundary. */
+// Drop the internal-only fields before a resume goes over the wire.
 export function toPublicResume(resume: StoredResume): Resume {
   const { userId: _userId, ...rest } = resume;
   return rest;
@@ -59,7 +59,7 @@ export const resumeDb = {
     return idbDelete(STORES.resumeFiles, versionId);
   },
 
-  /** Clear the primary flag on all of a user's resumes except `keepId`. */
+  // Unset "primary" on all of this user's resumes except keepId.
   async clearPrimaryExcept(userId: string, keepId: string): Promise<void> {
     const resumes = await this.listByUser(userId);
     await Promise.all(
@@ -70,7 +70,7 @@ export const resumeDb = {
   },
 };
 
-/** Find a version within a resume by id. */
+// Look up one version inside a resume by its id.
 export function findVersion(
   resume: Resume,
   versionId: string,

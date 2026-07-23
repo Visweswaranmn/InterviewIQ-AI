@@ -3,29 +3,20 @@ import type { ZodType } from 'zod';
 export type AiProviderId = 'gemini' | 'openai' | 'mock';
 
 export interface GenerateJsonOptions<T> {
-  /** High-level instruction describing the model's role and output rules. */
-  system: string;
-  /** The task-specific prompt (usually includes the input data). */
-  prompt: string;
-  /** Schema the response is validated against before it's returned. */
-  schema: ZodType<T>;
-  /**
-   * Deterministic fallback used by the mock provider. Colocating it with each
-   * call site means keyless mode produces sensible, feature-aware output without
-   * the provider needing to know anything about the task.
-   */
+  system: string; // role + output rules for the model
+  prompt: string; // the task, usually with the input data inlined
+  schema: ZodType<T>; // response is validated against this before returning
+  // Deterministic fallback the mock provider runs. Keeping it next to each call
+  // site is what lets keyless mode produce sensible, feature-aware output —
+  // the provider itself stays ignorant of the task.
   mock: () => T;
   temperature?: number;
 }
 
-/**
- * Provider-agnostic AI client. Features depend only on this interface, so
- * switching between Gemini, OpenAI, or the mock is a one-line change in the
- * factory — never a change in feature code.
- */
+// Provider-agnostic client. Feature code only ever sees this interface, so
+// swapping Gemini ↔ OpenAI ↔ mock is a one-liner in the factory.
 export interface AiClient {
   readonly id: AiProviderId;
-  /** Whether this client talks to a real model (vs. the deterministic mock). */
-  readonly isLive: boolean;
+  readonly isLive: boolean; // real model vs. the deterministic mock
   generateJson<T>(options: GenerateJsonOptions<T>): Promise<T>;
 }

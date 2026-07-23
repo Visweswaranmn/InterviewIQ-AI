@@ -1,7 +1,7 @@
 import type { AppNotification } from '@/types/notification';
 import { idbDelete, idbGet, idbGetAll, idbPut, STORES } from './idb';
 
-/** Stored notification adds the owning user; never sent to the client. */
+// Adds the owner; that field never gets sent to the client.
 export interface StoredNotification extends AppNotification {
   userId: string;
 }
@@ -24,7 +24,7 @@ export const notificationsDb = {
     return notification;
   },
 
-  /** Mark one notification read, scoped to its owner. */
+  // Mark a single notification read (only if it belongs to this user).
   async markRead(
     userId: string,
     id: string,
@@ -36,7 +36,7 @@ export const notificationsDb = {
     return updated;
   },
 
-  /** Mark every one of a user's notifications read. */
+  // Mark all of a user's notifications read.
   async markAllRead(userId: string): Promise<StoredNotification[]> {
     const all = await this.listByUser(userId);
     const updated = all.map((n) => ({ ...n, read: true }));
@@ -44,7 +44,7 @@ export const notificationsDb = {
     return updated;
   },
 
-  /** Delete every notification belonging to a user (used when deleting an account). */
+  // Wipe a user's notifications — called during account deletion.
   async removeAllForUser(userId: string): Promise<void> {
     const all = await this.listByUser(userId);
     await Promise.all(all.map((n) => idbDelete(STORES.notifications, n.id)));

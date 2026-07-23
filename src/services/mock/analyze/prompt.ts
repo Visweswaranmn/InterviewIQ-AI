@@ -1,4 +1,4 @@
-/** System instruction for live-model resume analysis. */
+// System instruction for live-model resume analysis.
 export const ANALYSIS_SYSTEM = `You are an expert technical recruiter and professional resume reviewer.
 Analyze the resume the user provides and return ONLY a JSON object — no prose, no Markdown fences.
 
@@ -26,7 +26,7 @@ Rules:
 - Scores are integers from 0 to 100.
 - Omit optional fields you cannot determine rather than guessing.`;
 
-/** Wrap the resume text with a task instruction, capping length for cost/safety. */
+// Wrap the resume text in a task instruction, trimming length for cost/safety.
 export function buildAnalysisPrompt(text: string): string {
   const trimmed = text.slice(0, 12_000);
   return `Analyze the following resume and return the JSON described in your instructions.\n\nRESUME:\n"""\n${trimmed}\n"""`;

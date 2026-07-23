@@ -1,7 +1,7 @@
 import type { AtsScore } from '@/types/ats';
 import { idbDelete, idbGet, idbPut, STORES } from './idb';
 
-/** Persistence for ATS scores, keyed by the resume version they describe. */
+// Stores ATS scores, keyed by the resume version each one describes.
 export const atsDb = {
   getByVersion(versionId: string): Promise<AtsScore | undefined> {
     return idbGet<AtsScore>(STORES.atsScores, versionId);
@@ -16,7 +16,7 @@ export const atsDb = {
     return idbDelete(STORES.atsScores, versionId);
   },
 
-  /** Toggle one checklist item's done state and persist the result. */
+  // Flip one checklist item's done state and save it back.
   async toggleChecklistItem(
     versionId: string,
     itemId: string,

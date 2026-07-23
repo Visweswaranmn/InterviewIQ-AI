@@ -5,13 +5,11 @@ export type ThemeMode = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 
 interface ThemeState {
-  /** User's chosen preference, including "follow the OS". */
-  mode: ThemeMode;
-  /** The concrete theme currently applied to the document. */
-  resolved: ResolvedTheme;
+  mode: ThemeMode; // what the user picked, "system" included
+  resolved: ResolvedTheme; // the actual theme on the document right now
   setMode: (mode: ThemeMode) => void;
   toggle: () => void;
-  /** Internal: called by the provider when the OS preference changes. */
+  // internal — the provider calls this when the OS preference flips
   applyResolved: (resolved: ResolvedTheme) => void;
 }
 

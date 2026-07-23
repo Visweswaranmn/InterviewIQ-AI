@@ -8,8 +8,7 @@ export interface ToastData {
   variant: ToastVariant;
   title: string;
   description?: string;
-  /** Auto-dismiss delay in ms; 0 keeps the toast until dismissed manually. */
-  duration: number;
+  duration: number; // ms before auto-dismiss; 0 = stays until dismissed
 }
 
 export interface ToastOptions {
@@ -47,10 +46,8 @@ function push(variant: ToastVariant, title: string, options?: ToastOptions) {
   });
 }
 
-/**
- * Imperative toast API usable anywhere — including outside React (mutation
- * callbacks, error handlers) — since it reads the store directly.
- */
+// Imperative toast API you can call from anywhere, React or not (mutation
+// callbacks, error handlers) — it pokes the store directly.
 export const toast = {
   success: (title: string, options?: ToastOptions) =>
     push('success', title, options),

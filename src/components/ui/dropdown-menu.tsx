@@ -3,22 +3,16 @@ import { AnimatePresence, motion } from 'motion/react';
 import { cn } from '@/lib/utils';
 
 interface DropdownMenuProps {
-  /**
-   * The clickable element that opens the menu. Pass a function to receive the
-   * current open state (e.g. to set `aria-expanded`).
-   */
+  // opens the menu; pass a function if you want the open state (e.g. aria-expanded)
   trigger: React.ReactNode | ((open: boolean) => React.ReactNode);
-  /** Menu contents; receives a `close` callback to dismiss after an action. */
+  // gets a close() callback so items can dismiss the menu after acting
   children: (close: () => void) => React.ReactNode;
   align?: 'start' | 'end';
   className?: string;
 }
 
-/**
- * Reusable dropdown menu handling open state, outside-click, and Escape, with
- * an animated panel. Items are provided via a render function so callers can mix
- * links, buttons, labels, and separators freely.
- */
+// Handles open state, outside-click, Escape, and the panel animation. Items come
+// in through a render prop so callers can freely mix links, buttons, and labels.
 export function DropdownMenu({
   trigger,
   children,
@@ -80,7 +74,7 @@ interface DropdownItemProps {
   children: React.ReactNode;
 }
 
-/** A standard actionable menu row. */
+// A standard actionable menu row.
 export function DropdownItem({
   onSelect,
   icon,

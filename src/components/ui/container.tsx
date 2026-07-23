@@ -1,6 +1,5 @@
 import { cn } from '@/lib/utils';
 
-/** Centered, width-constrained wrapper with responsive gutters. */
 export function Container({
   className,
   ...props

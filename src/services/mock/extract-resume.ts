@@ -1,13 +1,11 @@
 import type { ResumeFileType } from '@/types/resume';
 
-/**
- * Extract plain text from a resume file. Parsers are imported lazily so the
- * (sizeable) PDF/DOCX libraries only load when someone actually uploads a file,
- * keeping them out of the initial bundle.
- *
- * Extraction is best-effort: a corrupt or image-only file yields empty text
- * rather than failing the upload, so the user still keeps their document.
- */
+// Pull plain text out of a resume file. The PDF/DOCX parsers are big, so they're
+// imported lazily — they only load once someone uploads something, staying out
+// of the initial bundle.
+//
+// Best-effort on purpose: a corrupt or image-only file returns empty text
+// instead of blowing up the upload, so the user keeps their document either way.
 export async function extractResumeText(
   arrayBuffer: ArrayBuffer,
   fileType: ResumeFileType,
@@ -61,7 +59,7 @@ async function extractDocx(arrayBuffer: ArrayBuffer): Promise<string> {
   return result.value;
 }
 
-/** Collapse excessive whitespace while preserving paragraph breaks. */
+// Squeeze out runaway whitespace but keep paragraph breaks intact.
 function normalize(text: string): string {
   return text
     .replace(/\r\n/g, '\n')

@@ -20,7 +20,7 @@ const TRANSITIONS = [
   'for example', 'specifically', 'as a result',
 ];
 
-/** Count whole-word/phrase occurrences (boundaries prevent matches inside words). */
+// Count whole-word matches — the boundaries stop us matching inside longer words.
 function countOccurrences(text: string, phrases: string[]): number {
   const lower = text.toLowerCase();
   return phrases.reduce((total, phrase) => {
@@ -68,7 +68,7 @@ function computeSignals(config: InterviewConfig, messages: ChatMessage[]): Signa
 
 const round = (n: number) => Math.round(clamp(n, 0, 100));
 
-/** Pick a qualitative band label for phrasing. */
+// Turn a score into a word we can drop into a sentence.
 function band(score: number): 'strong' | 'solid' | 'developing' {
   if (score >= 75) return 'strong';
   if (score >= 55) return 'solid';
@@ -194,11 +194,9 @@ const scorers: Record<FeedbackDimensionKey, Scorer> = {
   },
 };
 
-/**
- * Deterministic, multi-dimension feedback on an interview transcript. Scores
- * confidence, communication, technical accuracy, grammar, clarity, completeness,
- * and professionalism from readability and content signals in the answers.
- */
+// Deterministic feedback across several dimensions — confidence, communication,
+// technical accuracy, grammar, clarity, completeness, professionalism — pulled
+// from readability and content signals in the candidate's answers.
 export function feedbackHeuristic(
   config: InterviewConfig,
   messages: ChatMessage[],

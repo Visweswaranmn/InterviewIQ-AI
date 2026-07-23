@@ -15,7 +15,7 @@ import {
   PHONE_RE,
 } from '../resume-signals';
 
-/** Fallback keyword set when no job description is supplied. */
+// Used when the caller doesn't give us a job description to match against.
 const GENERIC_KEYWORDS = [
   'TypeScript', 'React', 'AWS', 'Docker', 'CI/CD', 'testing', 'Agile',
   'GraphQL', 'REST', 'SQL', 'leadership', 'communication',
@@ -24,7 +24,7 @@ const GENERIC_KEYWORDS = [
 const pct = (part: number, total: number) =>
   total === 0 ? 0 : Math.round((part / total) * 100);
 
-/** Score how many target keywords appear in the resume. */
+// How many of the target keywords made it into the resume.
 function scoreKeywords(text: string, jd: string | undefined): AtsDimension {
   const targets = jd ? extractKeywords(jd) : GENERIC_KEYWORDS;
   const matched = targets.filter((k) => detectTerms(text, [k]).length > 0);
@@ -42,7 +42,7 @@ function scoreKeywords(text: string, jd: string | undefined): AtsDimension {
   };
 }
 
-/** Score overlap between required skills and resume skills. */
+// Overlap between the skills asked for and the skills on the resume.
 function scoreSkills(text: string, jd: string | undefined): AtsDimension {
   const resumeSkills = detectSkills(text);
   const target = jd ? detectSkills(jd) : detectSkills(GENERIC_KEYWORDS.join(' '));
@@ -180,11 +180,9 @@ function buildChecklist(
   return items.map((item) => ({ ...item, id: createId('chk'), done: false }));
 }
 
-/**
- * Deterministic ATS scoring. When a job description is provided, keyword/skills/
- * experience/education dimensions are measured against it; otherwise they fall
- * back to general in-demand criteria. Stable and unit-testable.
- */
+// Deterministic ATS scoring. With a job description, the keyword/skills/
+// experience/education dimensions are measured against it; without one, they
+// fall back to general in-demand criteria. Stable, so it's easy to unit-test.
 export function scoreAtsHeuristic(
   text: string,
   jobDescription?: string,

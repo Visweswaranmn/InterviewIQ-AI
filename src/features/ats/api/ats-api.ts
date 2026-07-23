@@ -2,9 +2,9 @@ import type { AtsScore } from '@/types/ats';
 import { apiFetch } from '@/services/api/http';
 import { isApiError } from '@/services/api/errors';
 
-/** Typed wrappers over the ATS scoring endpoints. */
+// Typed wrappers over the ATS scoring endpoints.
 export const atsApi = {
-  /** Stored ATS score for the current version, or null if none. */
+  // Stored score for the current version — null when there isn't one yet.
   async get(resumeId: string): Promise<AtsScore | null> {
     try {
       return await apiFetch<AtsScore>(`/resumes/${resumeId}/ats`);
@@ -14,7 +14,7 @@ export const atsApi = {
     }
   },
 
-  /** Generate (or re-generate) a score, optionally against a job description. */
+  // Score (or re-score), optionally against a pasted job description.
   generate(resumeId: string, jobDescription?: string): Promise<AtsScore> {
     return apiFetch<AtsScore>(`/resumes/${resumeId}/ats`, {
       method: 'POST',
@@ -22,7 +22,7 @@ export const atsApi = {
     });
   },
 
-  /** Toggle a checklist item's completion state. */
+  // Flip one checklist item done/undone.
   toggleChecklist(
     resumeId: string,
     itemId: string,

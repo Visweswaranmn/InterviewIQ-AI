@@ -33,7 +33,6 @@ export interface AlertProps extends VariantProps<typeof alertVariants> {
   className?: string;
 }
 
-/** Inline status message for form-level errors, confirmations, and hints. */
 export function Alert({ variant = 'info', children, className }: AlertProps) {
   const resolved = variant ?? 'info';
   const Icon = ICONS[resolved];

@@ -1,12 +1,10 @@
 import { cn, scoreBand } from '@/lib/utils';
 
 interface ScoreRingProps {
-  /** 0–100. */
-  value: number;
+  value: number; // 0–100
   size?: number;
   strokeWidth?: number;
-  /** Large centered label; defaults to the value. */
-  label?: string;
+  label?: string; // big centered label; defaults to the value
   sublabel?: string;
   className?: string;
 }
@@ -17,10 +15,7 @@ const TEXT_TONE = {
   destructive: 'text-destructive',
 } as const;
 
-/**
- * Circular score gauge. The colored arc length encodes the value and its hue
- * encodes the band (good / needs work / poor), so it reads at a glance.
- */
+// Circular gauge — arc length is the value, arc color is the band. Reads at a glance.
 export function ScoreRing({
   value,
   size = 120,

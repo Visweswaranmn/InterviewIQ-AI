@@ -1,11 +1,8 @@
 import type { User } from '@/types/user';
 import { hashPassword } from './password';
 
-/**
- * A tiny localStorage-backed "database" for the mock backend. It persists users
- * (with hashed passwords) and password-reset tokens so accounts survive reloads,
- * exactly like the MSW + localStorage layer the app is designed around.
- */
+// Tiny localStorage-backed "database" for the mock backend — persists users
+// (hashed passwords) and reset tokens so accounts survive a reload.
 
 interface StoredUser extends User {
   passwordHash: string;
@@ -41,7 +38,7 @@ function write<T>(key: string, value: T): void {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
-/** Pick a stable accent color from the user's email. */
+// Stable accent color derived from the email, so a user always gets the same one.
 export function avatarColorFor(email: string): string {
   let hash = 0;
   for (let i = 0; i < email.length; i += 1) {
@@ -50,7 +47,7 @@ export function avatarColorFor(email: string): string {
   return AVATAR_COLORS[hash % AVATAR_COLORS.length] as string;
 }
 
-/** Strip the password hash before a user crosses the network boundary. */
+// Drop the password hash before a user goes out over the wire.
 export function toPublicUser(user: StoredUser): User {
   const { passwordHash: _passwordHash, ...publicUser } = user;
   return publicUser;
@@ -58,7 +55,7 @@ export function toPublicUser(user: StoredUser): User {
 
 let seeded = false;
 
-/** Seed a demo account once, so the login screen works on first visit. */
+// Seed a demo account once so the login screen actually works on first visit.
 export async function ensureSeeded(): Promise<void> {
   if (seeded) return;
   seeded = true;

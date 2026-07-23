@@ -1,25 +1,21 @@
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
-/**
- * Merge conditional class names while resolving Tailwind conflicts
- * (e.g. `cn('p-2', condition && 'p-4')` → `p-4`).
- */
+// clsx + tailwind-merge so conditional classes still resolve conflicts,
+// e.g. cn('p-2', open && 'p-4') => 'p-4'.
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
-/** Clamp a number into the inclusive `[min, max]` range. */
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-/** Pause execution for `ms` milliseconds (used to simulate network latency in mocks). */
+// Used to fake network latency in the mock backend.
 export function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/** Format a byte count into a human-readable string (e.g. `1.4 MB`). */
 export function formatBytes(bytes: number, decimals = 1): string {
   if (bytes <= 0) return '0 B';
   const units = ['B', 'KB', 'MB', 'GB'];
@@ -31,7 +27,7 @@ export function formatBytes(bytes: number, decimals = 1): string {
   return `${value.toFixed(exponent === 0 ? 0 : decimals)} ${units[exponent]}`;
 }
 
-/** Format a number of seconds as `m:ss` (or `h:mm:ss` past an hour). */
+// m:ss, or h:mm:ss once we're past an hour.
 export function formatDuration(totalSeconds: number): string {
   const seconds = Math.max(0, Math.floor(totalSeconds));
   const h = Math.floor(seconds / 3600);
@@ -42,7 +38,6 @@ export function formatDuration(totalSeconds: number): string {
   return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-/** Build initials from a full name, capped at two characters. */
 export function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return '?';
@@ -51,7 +46,7 @@ export function getInitials(name: string): string {
   return (first + last).toUpperCase();
 }
 
-/** Generate a reasonably unique id without pulling in a uuid dependency. */
+// Good enough for keys/ids in a demo app — no need to pull in uuid.
 export function createId(prefix = 'id'): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
     return `${prefix}_${crypto.randomUUID()}`;
@@ -61,12 +56,9 @@ export function createId(prefix = 'id'): string {
 
 export type ScoreBand = 'success' | 'warning' | 'destructive';
 
-/**
- * Maps a 0–100 score to a semantic color band. Single source of truth for
- * every score display in the app (score rings, bar charts, dimension lists) —
- * consuming components pair this with their own `text-*`/`bg-*` lookup so the
- * literal Tailwind class names stay statically analyzable.
- */
+// Keep every score-colored thing in the app on the same thresholds.
+// Callers map the band to their own text-/bg- class so Tailwind can still
+// see the literal class names.
 export function scoreBand(score: number): ScoreBand {
   if (score >= 75) return 'success';
   if (score >= 50) return 'warning';

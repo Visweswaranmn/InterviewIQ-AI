@@ -3,20 +3,16 @@ import type { NotificationsResponse } from '@/types/notification';
 import type { ApiError } from '@/services/api/errors';
 import { notificationsApi } from '../api/notifications-api';
 
-/**
- * Shared key so mutations elsewhere in the app (completing an interview,
- * finishing a learning plan, …) can invalidate it and surface new
- * notifications immediately instead of waiting for the next poll.
- */
+// Exported so mutations elsewhere (finishing an interview, completing a plan)
+// can invalidate this and pop new notifications right away rather than waiting
+// out the poll interval.
 export const notificationsKey = ['notifications'] as const;
 
 const POLL_INTERVAL_MS = 60_000;
 
-/**
- * The notification list, polled periodically. There's no real push channel in
- * this mock backend, so polling while the bell is mounted (i.e. for the whole
- * authenticated session) is the honest stand-in for live delivery.
- */
+// Polled, not pushed — there's no real push channel behind a mock backend, so
+// polling while the bell is mounted (which is the whole authenticated session)
+// is the honest stand-in.
 export function useNotifications() {
   return useQuery({
     queryKey: notificationsKey,

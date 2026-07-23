@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  /** Renders error styling and pairs with `aria-invalid` for screen readers. */
+  // also sets aria-invalid so screen readers announce the error
   hasError?: boolean;
 }
 

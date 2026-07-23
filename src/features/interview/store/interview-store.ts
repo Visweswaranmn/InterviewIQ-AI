@@ -11,11 +11,9 @@ interface InterviewState {
   phase: InterviewPhase;
   config: InterviewConfig | null;
   messages: ChatMessage[];
-  /** Epoch ms when the interview began, for the elapsed timer. */
-  startedAt: number | null;
+  startedAt: number | null; // epoch ms, drives the elapsed timer
   isInterviewerTyping: boolean;
-  /** The persisted session once the interview is complete. */
-  session: InterviewSession | null;
+  session: InterviewSession | null; // set once the interview is finished
 
   begin: (config: InterviewConfig) => void;
   pushMessage: (message: ChatMessage) => void;
@@ -25,11 +23,9 @@ interface InterviewState {
   reset: () => void;
 }
 
-/**
- * Ephemeral state for the in-progress interview. Deliberately not persisted —
- * a session is only durable once completed (saved server-side). Reset when a
- * new interview starts or the user leaves.
- */
+// Scratch state for the interview that's currently happening. Not persisted on
+// purpose — a session only becomes durable once it's finished and saved
+// server-side. Blown away when a new interview starts or the user navigates off.
 export const useInterviewStore = create<InterviewState>((set) => ({
   phase: 'setup',
   config: null,
@@ -62,7 +58,7 @@ export const useInterviewStore = create<InterviewState>((set) => ({
     }),
 }));
 
-/** Count of questions the interviewer has asked so far. */
+// How many questions the interviewer has asked so far.
 export function questionsAsked(messages: ChatMessage[]): number {
   return messages.filter((m) => m.role === 'interviewer').length;
 }

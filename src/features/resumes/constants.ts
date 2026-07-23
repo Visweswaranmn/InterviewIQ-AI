@@ -1,9 +1,9 @@
 import type { ResumeFileType } from '@/types/resume';
 
-/** Maximum accepted upload size. Resumes are small; this guards against misuse. */
+// Resumes are tiny; the cap is really just there to stop abuse.
 export const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
-/** MIME types accepted by the dropzone, mapped to extensions for react-dropzone. */
+// MIME → extensions, in the shape react-dropzone wants for its accept prop.
 export const ACCEPTED_RESUME_TYPES: Record<string, string[]> = {
   'application/pdf': ['.pdf'],
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': [
@@ -17,7 +17,7 @@ const MIME_TO_TYPE: Record<string, ResumeFileType> = {
     'docx',
 };
 
-/** Resolve our internal file-type tag from a browser MIME type, if supported. */
+// Map a browser MIME type to our own file-type tag, or null if we don't take it.
 export function resumeTypeFromMime(mime: string): ResumeFileType | null {
   return MIME_TO_TYPE[mime] ?? null;
 }

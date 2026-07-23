@@ -22,7 +22,7 @@ const ACKS = [
   'Good, let’s keep going.',
 ];
 
-/** Stable numeric seed from a string, so a session's questions stay consistent. */
+// Stable numeric seed from a string — keeps a session's questions consistent.
 function hashSeed(input: string): number {
   let hash = 0;
   for (let i = 0; i < input.length; i += 1) {
@@ -31,7 +31,7 @@ function hashSeed(input: string): number {
   return hash;
 }
 
-/** Map an interview config to a question-generation config. */
+// Adapt an interview config into the shape the question generator wants.
 function toQuestionConfig(config: InterviewConfig): QuestionConfig {
   return {
     role: config.role,
@@ -44,11 +44,9 @@ function toQuestionConfig(config: InterviewConfig): QuestionConfig {
   };
 }
 
-/**
- * Deterministic interviewer turn. It derives which question to ask from how many
- * the interviewer has already asked, drawing from a session-stable question list
- * so the conversation flows without repeats and ends after `questionCount`.
- */
+// Deterministic interviewer turn. Picks the next question by counting how many
+// we've already asked, off a session-stable list, so there are no repeats and it
+// wraps up once questionCount is hit.
 export function interviewTurnHeuristic(
   config: InterviewConfig,
   messages: ChatMessage[],
@@ -104,7 +102,7 @@ export interface InterviewTurnResult {
   generatedBy: AiProviderId;
 }
 
-/** Generate the interviewer's next turn via the active AI client. */
+// Next interviewer turn, via whichever AI client is active.
 export async function runInterviewTurn(
   config: InterviewConfig,
   messages: ChatMessage[],

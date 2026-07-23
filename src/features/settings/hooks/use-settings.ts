@@ -5,7 +5,7 @@ import { settingsApi } from '../api/settings-api';
 
 const settingsKey = ['settings'] as const;
 
-/** The current user's account settings (language, notification preferences). */
+// The current user's account settings — language, notification prefs.
 export function useSettings() {
   return useQuery({
     queryKey: settingsKey,
@@ -13,7 +13,7 @@ export function useSettings() {
   });
 }
 
-/** Update settings with an optimistic merge so toggles feel instant. */
+// Optimistic merge on update, so a toggle flips right away instead of waiting.
 export function useUpdateSettings() {
   const queryClient = useQueryClient();
 
@@ -45,8 +45,8 @@ export function useUpdateSettings() {
   });
 }
 
-/** Permanently deletes the account. The caller is responsible for clearing the
- * session and navigating away on success. */
+// Permanently deletes the account. Caller has to clear the session and navigate
+// away once it succeeds.
 export function useDeleteAccount() {
   return useMutation<void, ApiError, void>({
     mutationFn: () => settingsApi.deleteAccount(),

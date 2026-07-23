@@ -10,7 +10,7 @@ export const feedbackKeys = {
   detail: (sessionId: string) => [...feedbackKeys.all, sessionId] as const,
 };
 
-/** Load stored feedback for a session (null if not yet generated). */
+// Stored feedback for a session — null until it's been generated.
 export function useFeedback(sessionId: string | undefined) {
   return useQuery({
     queryKey: feedbackKeys.detail(sessionId ?? 'unknown'),
@@ -19,7 +19,7 @@ export function useFeedback(sessionId: string | undefined) {
   });
 }
 
-/** Generate feedback and prime the cache. */
+// Generate feedback, then stash it in the cache.
 export function useGenerateFeedback(sessionId: string) {
   const queryClient = useQueryClient();
   return useMutation<InterviewFeedback, ApiError>({

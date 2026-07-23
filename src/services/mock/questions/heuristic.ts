@@ -156,7 +156,7 @@ const TEMPLATES: Record<QuestionCategory, Template[]> = {
   ],
 };
 
-/** Deterministic PRNG (mulberry32) so a given seed reproduces the same set. */
+// mulberry32 PRNG — same seed, same sequence, so question sets reproduce.
 function makeRng(seed: number): () => number {
   let s = seed >>> 0;
   return () => {
@@ -177,12 +177,9 @@ function shuffle<T>(rng: () => number, items: T[]): T[] {
   return copy;
 }
 
-/**
- * Generate an interview question set from a config. Deterministic for a given
- * `seed` (used in tests); the handler passes a random seed so "regenerate"
- * yields fresh questions. Templates are drawn from a shuffled bank per category
- * to avoid repeats within a set.
- */
+// Build a question set from a config. Deterministic per `seed` (handy in tests);
+// the handler passes a random seed so "regenerate" gives fresh questions. Each
+// category draws from its own shuffled bank so a set doesn't repeat itself.
 export function generateQuestionsHeuristic(
   config: QuestionConfig,
   seed = Date.now(),

@@ -12,7 +12,7 @@ interface ResumeDropzoneProps {
   className?: string;
 }
 
-/** Turn a rejection into a friendly, specific message. */
+// Turn a dropzone rejection into something a human wants to read.
 function describeRejection(rejection: FileRejection): string {
   const code = rejection.errors[0]?.code;
   if (code === 'file-too-large') {
@@ -24,10 +24,8 @@ function describeRejection(rejection: FileRejection): string {
   return 'That file could not be accepted. Please try another.';
 }
 
-/**
- * Accessible drag-and-drop upload area for a single resume file. Validates type
- * and size client-side, surfacing clear inline errors before anything is sent.
- */
+// Drag-and-drop area for one resume file. Type and size get checked client-side
+// so the user sees a clear inline error before anything hits the network.
 export function ResumeDropzone({
   onFileAccepted,
   isUploading = false,

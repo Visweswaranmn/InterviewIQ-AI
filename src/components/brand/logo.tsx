@@ -5,13 +5,12 @@ import { APP } from '@/constants/app';
 import { cn } from '@/lib/utils';
 
 interface LogoProps {
-  /** Hide the wordmark and show only the mark (useful in collapsed sidebars). */
-  iconOnly?: boolean;
+  iconOnly?: boolean; // drop the wordmark — for the collapsed sidebar
   className?: string;
   to?: string;
 }
 
-/** Brand lockup: gradient mark + wordmark, links home by default. */
+// Gradient mark + wordmark. Links home unless you point it somewhere else.
 export function Logo({ iconOnly = false, className, to = ROUTES.home }: LogoProps) {
   return (
     <Link

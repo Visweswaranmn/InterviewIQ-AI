@@ -1,4 +1,4 @@
-/** Machine-readable error codes the mock backend can return. */
+// Machine-readable error codes the mock backend can hand back.
 export type ApiErrorCode =
   | 'bad_request'
   | 'unauthorized'
@@ -9,14 +9,12 @@ export type ApiErrorCode =
   | 'network_error'
   | 'server_error';
 
-/** Field-level validation messages keyed by form field name. */
+// Validation messages keyed by form field name.
 export type FieldErrors = Record<string, string>;
 
-/**
- * Normalized error thrown by the HTTP client for any non-2xx response (or a
- * transport failure). Every layer above the client can rely on this shape,
- * so error handling stays consistent across features.
- */
+// What the HTTP client throws for any non-2xx (or a transport failure).
+// Everything above the client can count on this shape, which keeps error
+// handling uniform across features.
 export class ApiError extends Error {
   readonly status: number;
   readonly code: ApiErrorCode;
@@ -38,10 +36,8 @@ export function isApiError(error: unknown): error is ApiError {
   return error instanceof ApiError;
 }
 
-/**
- * Best-effort, human-friendly message for any thrown value. Used by the toast
- * layer and error fallbacks so users never see `[object Object]`.
- */
+// Best-effort readable message out of any thrown value — the toast layer and
+// error fallbacks use it so nobody ever sees "[object Object]".
 export function getErrorMessage(error: unknown): string {
   if (isApiError(error)) return error.message;
   if (error instanceof Error) return error.message;

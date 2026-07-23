@@ -14,10 +14,8 @@ interface ModalProps {
   children: React.ReactNode;
   footer?: React.ReactNode;
   size?: ModalSize;
-  /** Hide the header close button (e.g. for forced confirmations). */
-  hideCloseButton?: boolean;
-  /** Allow closing by clicking the backdrop or pressing Escape (default true). */
-  dismissible?: boolean;
+  hideCloseButton?: boolean; // e.g. for forced confirmations
+  dismissible?: boolean; // backdrop click + Escape close, default true
 }
 
 const SIZES: Record<ModalSize, string> = {
@@ -30,11 +28,9 @@ const SIZES: Record<ModalSize, string> = {
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
-/**
- * Accessible modal dialog: rendered in a portal, it traps focus, restores it on
- * close, locks background scroll, and closes on Escape / backdrop click. Content
- * is provided by callers; the header/close affordances are handled here.
- */
+// Portal-rendered dialog: traps focus, restores it on close, locks background
+// scroll, closes on Escape / backdrop click. Body comes from the caller; the
+// header and close button are handled here.
 export function Modal({
   open,
   onClose,

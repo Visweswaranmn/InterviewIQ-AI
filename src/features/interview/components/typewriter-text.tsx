@@ -3,17 +3,13 @@ import { useReducedMotion } from 'motion/react';
 
 interface TypewriterTextProps {
   text: string;
-  /** When false (or reduced-motion), the full text renders immediately. */
-  animate?: boolean;
-  /** Called once the reveal finishes (used to keep the view scrolled). */
-  onTick?: () => void;
+  animate?: boolean; // false or reduced-motion → whole thing shows at once
+  onTick?: () => void; // fires as it reveals, so the view can stay scrolled
 }
 
-/**
- * Reveals text one chunk at a time for a "typing" effect. Honors
- * `prefers-reduced-motion` and only animates when asked, so completed
- * transcripts render instantly.
- */
+// Reveals text a chunk at a time for that "typing" feel. Respects
+// prefers-reduced-motion and only runs when asked, so an already-finished
+// transcript just appears.
 export function TypewriterText({ text, animate = true, onTick }: TypewriterTextProps) {
   const reduceMotion = useReducedMotion();
   const shouldAnimate = animate && !reduceMotion;

@@ -3,7 +3,7 @@ import { apiFetch } from '@/services/api/http';
 import { isApiError } from '@/services/api/errors';
 
 export const feedbackApi = {
-  /** Stored feedback for a session, or null if none exists yet. */
+  // Stored feedback for a session, null if there's none yet.
   async get(sessionId: string): Promise<InterviewFeedback | null> {
     try {
       return await apiFetch<InterviewFeedback>(
@@ -15,7 +15,7 @@ export const feedbackApi = {
     }
   },
 
-  /** Generate (or re-generate) detailed feedback for a session. */
+  // Generate (or re-generate) the detailed feedback for a session.
   generate(sessionId: string): Promise<InterviewFeedback> {
     return apiFetch<InterviewFeedback>(`/interviews/${sessionId}/feedback`, {
       method: 'POST',

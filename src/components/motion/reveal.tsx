@@ -3,17 +3,13 @@ import { motion, useReducedMotion, type Variants } from 'motion/react';
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
-  /** Stagger delay in seconds, useful when revealing a list of siblings. */
-  delay?: number;
-  /** Translate distance before settling; set 0 for a pure fade. */
-  y?: number;
+  delay?: number; // seconds; handy for staggering a row of siblings
+  y?: number; // travel distance before it settles; 0 = pure fade
   as?: 'div' | 'section' | 'li' | 'span';
 }
 
-/**
- * Fades and lifts its children into view the first time they scroll onscreen.
- * Honors `prefers-reduced-motion` by rendering the content statically.
- */
+// Fades + lifts its children in the first time they scroll into view. Under
+// prefers-reduced-motion it just renders them, no animation.
 export function Reveal({
   children,
   className,

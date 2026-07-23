@@ -1,4 +1,4 @@
-/** System instruction for live-model ATS scoring. */
+// System instruction for live-model ATS scoring.
 export const ATS_SYSTEM = `You are an applicant tracking system (ATS) and technical recruiter.
 Score the resume for ATS compatibility and return ONLY a JSON object — no prose, no Markdown fences.
 
@@ -23,7 +23,7 @@ Rules:
 - If not, score general ATS readiness and note that a job description enables targeting.
 - Be specific; base matched/missing lists on the actual texts.`;
 
-/** Build the user prompt, embedding the resume and optional job description. */
+// Assemble the user prompt with the resume and (optional) job description.
 export function buildAtsPrompt(text: string, jobDescription?: string): string {
   const resume = text.slice(0, 12_000);
   const jd = jobDescription?.trim()

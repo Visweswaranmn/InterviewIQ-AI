@@ -29,11 +29,8 @@ const ACCENTS: Record<ToastVariant, string> = {
   info: 'text-primary',
 };
 
-/**
- * Global toast viewport. Mount once near the app root. Toasts are announced to
- * assistive tech (`role=status`/`alert` via the live region) and each is
- * keyboard-dismissible.
- */
+// Global toast viewport — mount once near the app root. The live region
+// announces toasts to assistive tech, and each one is keyboard-dismissible.
 export function Toaster() {
   const toasts = useToastStore((state) => state.toasts);
 

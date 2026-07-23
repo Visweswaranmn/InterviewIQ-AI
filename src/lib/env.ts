@@ -1,11 +1,9 @@
 import { z } from 'zod';
 
-/**
- * Runtime-validated environment configuration. Vite only exposes variables
- * prefixed with `VITE_`, so everything the browser needs lives under that
- * namespace. Parsing here means a misconfigured `.env` fails loudly at startup
- * rather than as a confusing `undefined` deep inside a feature.
- */
+// Env config, validated at startup. Vite only exposes VITE_-prefixed vars, so
+// that's where everything browser-side lives. Parsing it here means a broken
+// .env blows up loudly on boot instead of surfacing as a mystery `undefined`
+// somewhere deep in a feature later.
 const envSchema = z.object({
   VITE_AI_PROVIDER: z.enum(['gemini', 'openai', 'mock']).default('gemini'),
   VITE_GEMINI_API_KEY: z.string().optional(),
@@ -25,11 +23,8 @@ if (!parsed.success) {
 
 export const env = parsed.data;
 
-/**
- * Whether the selected AI provider has the credentials it needs. When false,
- * the AI layer transparently falls back to the deterministic mock provider so
- * the app remains fully usable without an API key.
- */
+// Does the chosen AI provider actually have a key? If not, the AI layer quietly
+// falls back to the deterministic mock, so the app works fine with no key at all.
 export const hasLiveAiCredentials =
   (env.VITE_AI_PROVIDER === 'gemini' && Boolean(env.VITE_GEMINI_API_KEY)) ||
   (env.VITE_AI_PROVIDER === 'openai' && Boolean(env.VITE_OPENAI_API_KEY));

@@ -13,14 +13,11 @@ import { Textarea } from '@/components/ui/textarea';
 interface AtsInputFormProps {
   onGenerate: (jobDescription?: string) => void;
   isGenerating: boolean;
-  /** Existing job description to prefill when re-scoring. */
-  initialValue?: string;
+  initialValue?: string; // prefill when re-scoring against the same JD
 }
 
-/**
- * Job-description input for ATS scoring. The description is optional — with it,
- * matching is targeted to the role; without it, general ATS readiness is scored.
- */
+// Job-description box for ATS scoring. Optional: paste one and matching gets
+// targeted to that role, leave it blank and we score general ATS readiness.
 export function AtsInputForm({
   onGenerate,
   isGenerating,

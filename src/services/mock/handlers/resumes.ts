@@ -22,7 +22,7 @@ const MIME_BY_TYPE = {
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 } as const;
 
-/** Read and validate the uploaded file from a multipart request. */
+// Pull the uploaded file out of a multipart request and validate it.
 async function readUpload(request: Request) {
   const formData = await request.formData();
   const file = formData.get('file');
@@ -52,7 +52,7 @@ async function readUpload(request: Request) {
   return { file, fileType, name: typeof name === 'string' ? name : undefined };
 }
 
-/** Build a version record and persist its blob. */
+// Make a version record and stash its blob.
 async function createVersion(
   file: File,
   fileType: 'pdf' | 'docx',
@@ -73,7 +73,7 @@ async function createVersion(
   return version;
 }
 
-/** Look up a resume and confirm it belongs to the requesting user. */
+// Fetch a resume, but only if it actually belongs to this user.
 async function getOwned(id: string | readonly string[] | undefined, userId: string) {
   if (typeof id !== 'string') return undefined;
   const resume = await resumeDb.getById(id);

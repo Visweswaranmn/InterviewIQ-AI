@@ -1,7 +1,7 @@
 import { env } from '@/lib/env';
 import type { AiClient, GenerateJsonOptions } from './types';
 
-/** Raised when the live model call fails or returns unparseable output. */
+// Thrown when the live model call fails or hands back output we can't parse.
 export class AiGenerationError extends Error {
   constructor(message: string, options?: { cause?: unknown }) {
     super(message, options);
@@ -9,18 +9,16 @@ export class AiGenerationError extends Error {
   }
 }
 
-/** Strip Markdown code fences a model may wrap JSON in. */
+// Models love wrapping JSON in ```json fences — peel those off.
 function unwrapJson(text: string): string {
   const trimmed = text.trim();
   const fenced = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/);
   return fenced ? fenced[1]!.trim() : trimmed;
 }
 
-/**
- * Live Google Gemini client. The SDK is imported lazily so it never touches the
- * bundle unless a key is configured and a generation is actually requested.
- * Requests JSON output, then validates it against the caller's schema.
- */
+// Live Gemini client. The SDK is imported lazily, so it stays out of the bundle
+// unless there's a key AND someone actually asks for a generation. Asks for JSON
+// back, then validates it against the caller's schema.
 export function createGeminiClient(apiKey: string): AiClient {
   return {
     id: 'gemini',

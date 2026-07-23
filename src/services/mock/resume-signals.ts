@@ -1,10 +1,8 @@
-/**
- * Shared, dependency-free signal extraction over resume (and job-description)
- * text. Both the analysis heuristic (Module 4) and the ATS heuristic (Module 5)
- * build on these detectors, so keyword/skill/section logic lives in one place.
- */
+// Shared signal extraction over resume / job-description text. The analysis
+// heuristic (Module 4) and the ATS heuristic (Module 5) both lean on these, so
+// all the keyword/skill/section detection lives here in one spot.
 
-/** Canonical skills we can detect, matched case-insensitively on word boundaries. */
+// Skills we know how to detect — matched case-insensitively on word boundaries.
 export const SKILL_DICTIONARY: string[] = [
   'JavaScript', 'TypeScript', 'React', 'Vue', 'Angular', 'Node.js', 'Express',
   'Python', 'Java', 'Go', 'Ruby', 'C++', 'C#', 'PHP', 'Rust', 'Swift',
@@ -39,12 +37,11 @@ export const LINK_RE = /\b((?:https?:\/\/|www\.)[^\s]+|(?:linkedin\.com|github\.
 export const DEGREE_RE = /\b(b\.?s\.?|b\.?a\.?|m\.?s\.?|m\.?b\.?a\.?|ph\.?d\.?|bachelor|master|degree)\b/i;
 export const YEARS_RE = /(\d+)\+?\s*(?:years|yrs)\b/i;
 
-/** Escape a term for safe embedding in a RegExp. */
 export function escapeRegExp(term: string): string {
   return term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/** Which of `terms` appear in `text` (whole-word, case-insensitive). */
+// Which of `terms` show up in `text` (whole-word, case-insensitive).
 export function detectTerms(text: string, terms: string[]): string[] {
   return terms.filter((term) =>
     new RegExp(`\\b${escapeRegExp(term)}\\b`, 'i').test(text),
@@ -55,14 +52,14 @@ export function detectSkills(text: string): string[] {
   return detectTerms(text, SKILL_DICTIONARY);
 }
 
-/** Section names detected from headings in the text. */
+// Section names we can spot from headings in the text.
 export function detectSections(text: string): string[] {
   return Object.entries(SECTION_PATTERNS)
     .filter(([, re]) => re.test(text))
     .map(([name]) => name);
 }
 
-/** Extract a stated years-of-experience figure, if present. */
+// Stated years-of-experience figure, if the text mentions one.
 export function extractYears(text: string): number | undefined {
   const match = text.match(YEARS_RE);
   return match ? Number(match[1]) : undefined;
@@ -76,10 +73,8 @@ const STOPWORDS = new Set([
   'plus', 'etc', 'including', 'across', 'within', 'using', 'able', 'looking',
 ]);
 
-/**
- * Pull likely keywords from free text (e.g. a job description): recognized
- * skills plus the most frequent meaningful tokens. Used to compute match rates.
- */
+// Pull likely keywords out of free text (a job description, say): known skills
+// plus the most frequent meaningful tokens. Feeds the match-rate calc.
 export function extractKeywords(text: string, limit = 20): string[] {
   const skills = detectSkills(text);
 

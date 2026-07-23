@@ -3,10 +3,10 @@ import { API_BASE_URL } from '@/services/api/http';
 import type { ApiErrorCode } from '@/services/api/errors';
 import { verifyJwt } from './jwt';
 
-/** Prefix a path with the shared API base (mirrors the real client). */
+// Prefix a path with the shared API base, same as the real client does.
 export const url = (path: string) => `${API_BASE_URL}${path}`;
 
-/** Build a normalized error response the HTTP client knows how to parse. */
+// Error response shaped the way the HTTP client expects to parse it.
 export function errorResponse(
   status: number,
   code: ApiErrorCode,
@@ -16,7 +16,7 @@ export function errorResponse(
   return HttpResponse.json({ code, message, fieldErrors }, { status });
 }
 
-/** Resolve the authenticated user id from the Authorization header, or null. */
+// Pull the user id out of the Authorization header, or null if there's none.
 export async function authenticate(request: Request): Promise<string | null> {
   const header = request.headers.get('Authorization');
   if (!header?.startsWith('Bearer ')) return null;
@@ -24,6 +24,6 @@ export async function authenticate(request: Request): Promise<string | null> {
   return payload?.sub ?? null;
 }
 
-/** 401 response used when a protected handler has no valid session. */
+// 401 for when a protected handler can't find a valid session.
 export const unauthorized = () =>
   errorResponse(401, 'unauthorized', 'Your session has expired.');

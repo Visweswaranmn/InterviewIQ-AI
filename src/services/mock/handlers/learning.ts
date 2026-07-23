@@ -18,7 +18,7 @@ const LABELS = Object.fromEntries(
   FEEDBACK_DIMENSION_META.map((d) => [d.key, d.label]),
 );
 
-/** Coerce an untrusted body into a safe config. */
+// Coerce an untrusted request body into a config we can trust.
 function normalizeConfig(body: Partial<LearningPlanConfig>): LearningPlanConfig {
   return {
     role: typeof body.role === 'string' ? body.role.slice(0, 120) : '',
@@ -30,7 +30,7 @@ function normalizeConfig(body: Partial<LearningPlanConfig>): LearningPlanConfig 
   };
 }
 
-/** Derive weak areas from the user's most recent interview feedback, if any. */
+// Pull weak areas out of the user's latest interview feedback, if there is any.
 async function weakAreasFromFeedback(userId: string): Promise<string[]> {
   const sessions = await interviewDb.listByUser(userId);
   for (const session of sessions) {

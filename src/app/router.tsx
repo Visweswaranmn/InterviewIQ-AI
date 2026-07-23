@@ -27,7 +27,8 @@ const LearningPlanPage = lazyPage(() => import('@/features/learning/pages/learni
 const DashboardPage = lazyPage(() => import('@/features/dashboard/pages/dashboard-page'), 'DashboardPage');
 const SettingsPage = lazyPage(() => import('@/features/settings/pages/settings-page'), 'SettingsPage');
 
-/** Lazily load a named export as a route component (named exports keep tree-shaking clean). */
+// Lazy-load a named export as a route component. Named exports (rather than
+// default) keep tree-shaking honest.
 function lazyPage<T extends Record<string, React.ComponentType>>(
   loader: () => Promise<T>,
   name: keyof T,
@@ -35,7 +36,7 @@ function lazyPage<T extends Record<string, React.ComponentType>>(
   return lazy(() => loader().then((module) => ({ default: module[name] })));
 }
 
-/** Wraps a lazily-loaded element in a Suspense boundary with a page fallback. */
+// Drop a lazy element into a Suspense boundary with the page-level fallback.
 function withSuspense(element: React.ReactNode) {
   return <Suspense fallback={<PageLoader />}>{element}</Suspense>;
 }

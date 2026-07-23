@@ -9,16 +9,12 @@ interface ConfirmDialogProps {
   description: React.ReactNode;
   confirmLabel?: string;
   cancelLabel?: string;
-  /** Style the confirm action as destructive (delete, remove, …). */
-  destructive?: boolean;
-  /** Show a spinner and lock the buttons while the action runs. */
+  destructive?: boolean; // red confirm button for delete/remove/etc.
   isLoading?: boolean;
 }
 
-/**
- * A focused confirmation prompt for irreversible or significant actions. Built
- * on {@link Modal}, so it inherits focus trapping and keyboard handling.
- */
+// Confirmation prompt for the scary actions. Rides on Modal, so focus trapping
+// and Escape handling come from there.
 export function ConfirmDialog({
   open,
   onClose,

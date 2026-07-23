@@ -12,11 +12,8 @@ export interface SelectProps
   options: readonly SelectOption[];
 }
 
-/**
- * Styled wrapper over a native <select> — keeps full keyboard and accessibility
- * behavior while matching the design system. A custom chevron replaces the
- * default arrow.
- */
+// Native <select> under the hood (so keyboard + a11y come for free), just
+// restyled with our own chevron in place of the default arrow.
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ className, options, ...props }, ref) => (
     <div className="relative">

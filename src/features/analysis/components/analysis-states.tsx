@@ -2,7 +2,7 @@ import { Loader2, ScanSearch, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
-/** Shown when a resume version has never been analyzed. */
+// Empty state — this version hasn't been analyzed yet.
 export function AnalysisEmptyState({
   onRun,
   isRunning,
@@ -32,7 +32,7 @@ export function AnalysisEmptyState({
   );
 }
 
-/** Shown while an analysis is in flight. */
+// Shown while the analysis is running.
 export function AnalysisRunning() {
   return (
     <Card>

@@ -15,7 +15,7 @@ import { useAuthStore } from '../store/auth-store';
 
 const CURRENT_USER_KEY = ['auth', 'me'] as const;
 
-/** Establish a session and prime the current-user cache. */
+// Log in, then seed the current-user cache so the app has it immediately.
 export function useLogin() {
   const setSession = useAuthStore((s) => s.setSession);
   const queryClient = useQueryClient();
@@ -29,7 +29,7 @@ export function useLogin() {
   });
 }
 
-/** Register, then auto-authenticate with the returned session. */
+// Register and sign straight in with the session that comes back.
 export function useRegister() {
   const setSession = useAuthStore((s) => s.setSession);
   const queryClient = useQueryClient();
@@ -55,7 +55,7 @@ export function useResetPassword() {
   });
 }
 
-/** Update profile fields and reflect the change in the store + cache. */
+// Save profile edits and mirror them into the store + query cache.
 export function useUpdateProfile() {
   const setUser = useAuthStore((s) => s.setUser);
   const queryClient = useQueryClient();
@@ -75,7 +75,7 @@ export function useChangePassword() {
   });
 }
 
-/** Clear the session and wipe any cached server state. */
+// Drop the session and clear every cached query — nothing user-specific lingers.
 export function useLogout() {
   const clearSession = useAuthStore((s) => s.clearSession);
   const queryClient = useQueryClient();

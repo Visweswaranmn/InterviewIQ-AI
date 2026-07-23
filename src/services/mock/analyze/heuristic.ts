@@ -17,7 +17,7 @@ import {
   YEARS_RE,
 } from '../resume-signals';
 
-/** High-value keywords worth suggesting when absent. */
+// Worth nudging the user to add if their resume is missing them.
 const IN_DEMAND = [
   'TypeScript', 'React', 'AWS', 'Docker', 'CI/CD', 'testing', 'Agile',
   'GraphQL', 'system design', 'leadership',
@@ -50,11 +50,9 @@ function extractInfo(text: string, skills: string[]) {
   };
 }
 
-/**
- * Produce a full, deterministic resume analysis from extracted text using a set
- * of readability and content heuristics. It powers keyless mode and is stable
- * enough to unit test — the same input always yields the same analysis.
- */
+// A full resume analysis from extracted text, using readability + content
+// heuristics. This is what keyless mode runs on, and it's deterministic — same
+// text in, same analysis out — which makes it easy to unit test.
 export function analyzeResumeHeuristic(text: string): AnalysisContent {
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
   const skills = detectSkills(text);

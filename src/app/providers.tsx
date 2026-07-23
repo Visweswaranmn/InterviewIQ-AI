@@ -5,17 +5,15 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { useSessionSync } from '@/features/auth/hooks/use-session-sync';
 
-/** Revalidates the persisted session once the query client is available. */
+// Revalidates the stored session once the query client exists.
 function SessionSync() {
   useSessionSync();
   return null;
 }
 
-/**
- * Composes the app-wide context providers in a single place. Order matters:
- * the error boundary sits outermost so it can catch failures from any provider
- * or route below it.
- */
+// All the app-wide providers in one place. The nesting order matters — the
+// error boundary is outermost so it catches anything thrown by a provider or
+// route underneath it.
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <ErrorBoundary>

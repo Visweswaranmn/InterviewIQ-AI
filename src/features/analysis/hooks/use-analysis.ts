@@ -10,7 +10,7 @@ export const analysisKeys = {
   detail: (resumeId: string) => [...analysisKeys.all, resumeId] as const,
 };
 
-/** Load the stored analysis for a resume's current version (null if none). */
+// Stored analysis for a resume's current version — null if it hasn't run.
 export function useAnalysis(resumeId: string | undefined) {
   return useQuery({
     queryKey: analysisKeys.detail(resumeId ?? 'unknown'),
@@ -19,7 +19,7 @@ export function useAnalysis(resumeId: string | undefined) {
   });
 }
 
-/** Run analysis and prime the cache with the fresh result. */
+// Run analysis and drop the fresh result into the cache.
 export function useRunAnalysis(resumeId: string) {
   const queryClient = useQueryClient();
   return useMutation<ResumeAnalysis, ApiError>({

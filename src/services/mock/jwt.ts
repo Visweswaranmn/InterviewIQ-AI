@@ -10,14 +10,11 @@
 const MOCK_JWT_SECRET = 'interviewiq-mock-secret-do-not-use-in-prod';
 
 export interface JwtPayload {
-  /** Subject — the user id. */
-  sub: string;
+  sub: string; // subject — the user id
   email: string;
   name: string;
-  /** Issued-at (seconds since epoch). */
-  iat: number;
-  /** Expiry (seconds since epoch). */
-  exp: number;
+  iat: number; // issued-at, seconds since epoch
+  exp: number; // expiry, seconds since epoch
 }
 
 const encoder = new TextEncoder();
@@ -53,7 +50,7 @@ async function sign(data: string): Promise<string> {
   return base64UrlEncode(binary);
 }
 
-/** Issue a signed token for `claims`, expiring `ttlSeconds` from now. */
+// Sign a token for `claims` that expires ttlSeconds from now.
 export async function signJwt(
   claims: Pick<JwtPayload, 'sub' | 'email' | 'name'>,
   ttlSeconds: number,
@@ -71,10 +68,8 @@ export async function signJwt(
   return `${header}.${body}.${signature}`;
 }
 
-/**
- * Verify a token's signature and expiry. Returns the decoded payload, or
- * `null` if the token is malformed, tampered with, or expired.
- */
+// Check signature + expiry. Returns the payload, or null if it's malformed,
+// tampered with, or expired.
 export async function verifyJwt(token: string): Promise<JwtPayload | null> {
   const parts = token.split('.');
   if (parts.length !== 3) return null;
@@ -97,10 +92,8 @@ export async function verifyJwt(token: string): Promise<JwtPayload | null> {
   return payload;
 }
 
-/**
- * Decode a token's payload without verifying it. Handy on the client for
- * reading expiry to decide whether a stored session is still worth trusting.
- */
+// Decode the payload WITHOUT verifying — handy on the client for reading expiry
+// to decide whether a stored session is still worth trusting.
 export function decodeJwt(token: string): JwtPayload | null {
   const parts = token.split('.');
   if (parts.length !== 3) return null;

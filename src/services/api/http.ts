@@ -1,16 +1,12 @@
 import { ApiError, type ApiErrorCode } from './errors';
 
-/**
- * All app requests go through this base path so the MSW mock layer (and, later,
- * a real backend) can own a single namespace.
- */
+// Everything goes through one base path so the MSW mock (or a real backend
+// later) owns a single namespace.
 export const API_BASE_URL = '/api';
 
-/**
- * The HTTP client stays decoupled from feature code: instead of importing the
- * auth store (services → features would invert the dependency graph), it reads
- * the current token through a getter that the auth layer registers at startup.
- */
+// Rather than import the auth store here — services depending on features would
+// invert the dependency graph — we read the token through a getter the auth
+// layer registers at startup.
 let authTokenGetter: () => string | null = () => null;
 
 export function registerAuthTokenGetter(getter: () => string | null): void {
@@ -18,10 +14,8 @@ export function registerAuthTokenGetter(getter: () => string | null): void {
 }
 
 interface RequestOptions extends Omit<RequestInit, 'body'> {
-  /** JSON-serializable body, or a FormData for multipart uploads. */
-  body?: unknown;
-  /** Skip attaching the Authorization header (e.g. for login/register). */
-  skipAuth?: boolean;
+  body?: unknown; // JSON-serializable, or FormData for multipart uploads
+  skipAuth?: boolean; // don't attach Authorization (login/register)
 }
 
 const CODE_BY_STATUS: Record<number, ApiErrorCode> = {
@@ -33,7 +27,7 @@ const CODE_BY_STATUS: Record<number, ApiErrorCode> = {
   422: 'validation_error',
 };
 
-/** Issue a request, attaching auth and normalizing transport failures. */
+// Fire the request, attach auth, and turn transport failures into ApiError.
 async function request(
   path: string,
   { body, skipAuth, headers, ...init }: RequestOptions,
@@ -70,7 +64,6 @@ async function request(
   }
 }
 
-/** Parse an error response body into a thrown ApiError. */
 async function throwApiError(response: Response): Promise<never> {
   let payload: {
     message?: string;
@@ -89,10 +82,8 @@ async function throwApiError(response: Response): Promise<never> {
   });
 }
 
-/**
- * Typed JSON fetch wrapper. Serializes the body, attaches the bearer token, and
- * converts every failure — HTTP or transport — into a normalized {@link ApiError}.
- */
+// Typed JSON fetch: serializes the body, attaches the bearer token, and turns
+// any failure (HTTP or transport) into a normalized ApiError.
 export async function apiFetch<TResponse>(
   path: string,
   options: RequestOptions = {},
@@ -104,7 +95,7 @@ export async function apiFetch<TResponse>(
   return data as TResponse;
 }
 
-/** Fetch binary content (file previews/downloads) as a Blob. */
+// For file previews/downloads — binary content as a Blob.
 export async function apiFetchBlob(
   path: string,
   options: RequestOptions = {},

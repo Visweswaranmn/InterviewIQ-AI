@@ -7,10 +7,8 @@ export interface CheckboxProps
   label?: React.ReactNode;
 }
 
-/**
- * A styled checkbox built on a visually-hidden native input, so it keeps full
- * keyboard, focus, and form semantics while showing a custom checkmark.
- */
+// Custom checkmark drawn over a visually-hidden real <input>, so keyboard/focus/
+// form behavior is all still the native thing.
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   ({ className, label, id, ...props }, ref) => {
     const generatedId = useId();

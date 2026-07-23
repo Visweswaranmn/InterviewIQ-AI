@@ -1,8 +1,5 @@
-/**
- * Centralized route table. Referencing `ROUTES.dashboard` instead of a raw
- * string keeps navigation refactors to a single edit and prevents typos in
- * `<Link>`/`navigate()` targets.
- */
+// One route table. Using ROUTES.dashboard instead of a bare string means a
+// path change is a single edit, and you can't typo a <Link>/navigate() target.
 export const ROUTES = {
   home: '/',
   login: '/login',
@@ -12,14 +9,12 @@ export const ROUTES = {
 
   dashboard: '/app',
   resumes: '/app/resumes',
-  /** Route pattern; build a concrete path with `paths.resumeAnalysis(id)`. */
+  // these three are patterns — build the real path via paths.* below
   resumeAnalysis: '/app/resumes/:id/analysis',
-  /** Route pattern; build a concrete path with `paths.atsScore(id)`. */
   atsScore: '/app/resumes/:id/ats',
   questions: '/app/questions',
   savedQuestions: '/app/questions/saved',
   mockInterview: '/app/mock-interview',
-  /** Route pattern; build with `paths.interviewReview(id)`. */
   interviewReview: '/app/mock-interview/:id',
   voiceInterview: '/app/voice-interview',
   learningPlan: '/app/learning-plan',
@@ -29,7 +24,7 @@ export const ROUTES = {
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 
-/** Builders for parameterized routes, so callers never hand-format paths. */
+// Builders for the parameterized routes so nobody hand-formats a path.
 export const paths = {
   resumeAnalysis: (id: string) => `/app/resumes/${id}/analysis`,
   atsScore: (id: string) => `/app/resumes/${id}/ats`,

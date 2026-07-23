@@ -16,10 +16,8 @@ function useAccordion() {
   return ctx;
 }
 
-/**
- * Single-open accordion built on native semantics (button + region) so it's
- * keyboard- and screen-reader-friendly without a headless UI dependency.
- */
+// Single-open accordion. Plain button + region markup so it stays keyboard- and
+// screen-reader-friendly without dragging in a headless UI lib.
 export function Accordion({
   children,
   className,

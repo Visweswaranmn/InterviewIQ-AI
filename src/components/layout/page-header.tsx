@@ -3,11 +3,9 @@ import { Container } from '@/components/ui/container';
 interface PageHeaderProps {
   title: string;
   description?: string;
-  /** Optional actions rendered on the right (buttons, menus). */
-  actions?: React.ReactNode;
+  actions?: React.ReactNode; // buttons/menus, pinned right
 }
 
-/** Consistent title + description + actions row for authenticated pages. */
 export function PageHeader({ title, description, actions }: PageHeaderProps) {
   return (
     <div className="border-b bg-card">

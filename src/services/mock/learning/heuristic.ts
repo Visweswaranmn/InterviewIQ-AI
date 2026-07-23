@@ -13,7 +13,7 @@ const DEFAULT_FOCUS = [
   'System design fundamentals',
 ];
 
-/** One task per day of the week, cycling study → practice → mock → review. */
+// One task a day, cycling study → practice → mock → review.
 const WEEK_PATTERN: TaskCategory[] = [
   'study', 'practice', 'study', 'practice', 'mock', 'review', 'review',
 ];
@@ -53,12 +53,9 @@ function taskFor(
   }
 }
 
-/**
- * Build a personalized, trackable learning plan from a config. Deterministic
- * for a given `seed` (used in tests); the handler passes a fresh seed so
- * regenerating varies the focus rotation. Tasks are laid out one per day,
- * cycling task types and rotating through the focus areas.
- */
+// Build a trackable, personalized plan from a config. Deterministic per `seed`
+// (tests); the handler passes a fresh one each time so regenerating shifts the
+// focus rotation. One task per day, cycling task types and rotating focus areas.
 export function generateLearningPlanHeuristic(
   config: LearningPlanConfig,
   seed = 0,

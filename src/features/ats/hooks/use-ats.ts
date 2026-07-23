@@ -10,7 +10,7 @@ export const atsKeys = {
   detail: (resumeId: string) => [...atsKeys.all, resumeId] as const,
 };
 
-/** Load the stored ATS score for a resume's current version (null if none). */
+// Stored ATS score for a resume's current version — null if it hasn't been scored.
 export function useAtsScore(resumeId: string | undefined) {
   return useQuery({
     queryKey: atsKeys.detail(resumeId ?? 'unknown'),
@@ -19,7 +19,7 @@ export function useAtsScore(resumeId: string | undefined) {
   });
 }
 
-/** Generate/re-generate a score and prime the cache. */
+// Score (or re-score) and write the result into the cache.
 export function useGenerateAts(resumeId: string) {
   const queryClient = useQueryClient();
   return useMutation<AtsScore, ApiError, { jobDescription?: string }>({
@@ -32,10 +32,8 @@ export function useGenerateAts(resumeId: string) {
   });
 }
 
-/**
- * Toggle a checklist item with an optimistic update, so ticking a box feels
- * instant. Rolls back if the request fails.
- */
+// Optimistic checklist toggle — the box ticks instantly and rolls back if the
+// request fails.
 export function useToggleChecklist(resumeId: string) {
   const queryClient = useQueryClient();
   const key = atsKeys.detail(resumeId);

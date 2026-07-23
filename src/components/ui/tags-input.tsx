@@ -6,17 +6,13 @@ interface TagsInputProps {
   value: string[];
   onChange: (value: string[]) => void;
   placeholder?: string;
-  /** Quick-add chips shown beneath the field. */
-  suggestions?: string[];
+  suggestions?: string[]; // quick-add chips under the field
   id?: string;
   'aria-label'?: string;
 }
 
-/**
- * Free-form tag entry: type and press Enter/comma to add, Backspace to remove
- * the last, and click suggestions to add common values. De-duplicates
- * case-insensitively.
- */
+// Enter or comma adds a tag, Backspace on an empty field pops the last one,
+// clicking a suggestion adds it. Dedupes case-insensitively.
 export function TagsInput({
   value,
   onChange,

@@ -9,14 +9,13 @@ interface AuthState {
   user: User | null;
   token: string | null;
   expiresAt: number | null;
-  /** True until the initial session-restore check completes. */
-  isHydrating: boolean;
+  isHydrating: boolean; // true until the startup session-restore check finishes
 
   setSession: (session: AuthResponse) => void;
   setUser: (user: User) => void;
   clearSession: () => void;
   setHydrated: () => void;
-  /** Whether a non-expired token is present. */
+  // is there a token, and is it still in date?
   isAuthenticated: () => boolean;
 }
 

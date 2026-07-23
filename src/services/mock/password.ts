@@ -32,14 +32,14 @@ async function deriveHash(
   return toHex(bits);
 }
 
-/** Hash a password, returning a `salt:hash` record for storage. */
+// Hash a password into a `salt:hash` string ready to store.
 export async function hashPassword(password: string): Promise<string> {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const hash = await deriveHash(password, salt);
   return `${toHex(salt.buffer)}:${hash}`;
 }
 
-/** Constant-work verification of a password against a stored `salt:hash`. */
+// Check a password against a stored `salt:hash` (same work either way).
 export async function verifyPassword(
   password: string,
   stored: string,

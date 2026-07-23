@@ -1,6 +1,6 @@
 import type { QuestionConfig } from '@/types/question';
 
-/** System instruction for live-model question generation. */
+// System instruction for live-model question generation.
 export const QUESTIONS_SYSTEM = `You are an experienced technical interviewer who writes realistic, role-specific interview questions.
 Return ONLY a JSON object — no prose, no Markdown fences.
 
@@ -23,7 +23,7 @@ Rules:
 - Set each question's difficulty to the requested difficulty.
 - Make questions specific and realistic; hints should be concise and actionable.`;
 
-/** Build the user prompt from a generation config. */
+// Turn a generation config into the user prompt.
 export function buildQuestionsPrompt(config: QuestionConfig): string {
   return [
     `Generate ${config.count} interview questions.`,

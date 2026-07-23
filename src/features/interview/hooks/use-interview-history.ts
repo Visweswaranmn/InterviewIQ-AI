@@ -6,7 +6,7 @@ export const interviewKeys = {
   detail: (id: string) => [...interviewKeys.all, id] as const,
 };
 
-/** List the user's completed interview sessions, newest first. */
+// The user's completed sessions, newest first.
 export function useInterviewHistory() {
   return useQuery({
     queryKey: interviewKeys.all,
@@ -14,7 +14,7 @@ export function useInterviewHistory() {
   });
 }
 
-/** Load a single completed session for read-only review. */
+// One completed session, for the read-only review screen.
 export function useInterviewSession(id: string | undefined) {
   return useQuery({
     queryKey: interviewKeys.detail(id ?? 'unknown'),

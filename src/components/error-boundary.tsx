@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
-  /** Optional custom fallback; receives the error and a reset callback. */
+  // custom fallback — gets the error plus a reset callback
   fallback?: (error: Error, reset: () => void) => ReactNode;
 }
 
@@ -12,10 +12,8 @@ interface ErrorBoundaryState {
   error: Error | null;
 }
 
-/**
- * Catches render-time exceptions in its subtree and shows a recoverable
- * fallback instead of a blank screen. Wrap route trees and risky widgets.
- */
+// Catches render-time throws below it and shows something recoverable instead
+// of a white screen. Worth wrapping route trees and anything flaky.
 export class ErrorBoundary extends Component<
   ErrorBoundaryProps,
   ErrorBoundaryState

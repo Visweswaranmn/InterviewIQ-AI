@@ -7,7 +7,7 @@ import { learningApi } from '../api/learning-api';
 
 const learningKeys = { plan: ['learning-plan'] as const };
 
-/** Load the user's current learning plan (null if none). */
+// The user's current plan, or null if they haven't made one.
 export function useLearningPlan() {
   return useQuery({
     queryKey: learningKeys.plan,
@@ -15,7 +15,7 @@ export function useLearningPlan() {
   });
 }
 
-/** Generate/replace the plan and prime the cache. */
+// Build (or replace) the plan and drop it straight into the cache.
 export function useGeneratePlan() {
   const queryClient = useQueryClient();
   return useMutation<LearningPlan, ApiError, LearningPlanConfig>({
@@ -28,7 +28,7 @@ export function useGeneratePlan() {
   });
 }
 
-/** Toggle a task with an optimistic update so ticking feels instant. */
+// Optimistic toggle so ticking a task off feels instant.
 export function useToggleTask() {
   const queryClient = useQueryClient();
   const key = learningKeys.plan;

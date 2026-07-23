@@ -1,7 +1,7 @@
 import type { LearningPlan } from '@/types/learning';
 import { idbDelete, idbGet, idbPut, STORES } from './idb';
 
-/** Stored plan is keyed by user (one active plan each); never exposes userId. */
+// Keyed by user — one active plan each — and userId never leaves the server.
 export interface StoredLearningPlan extends LearningPlan {
   userId: string;
 }
@@ -21,7 +21,7 @@ export const learningDb = {
     return plan;
   },
 
-  /** Toggle one task's completion state and persist the plan. */
+  // Flip one task's done state and save the plan.
   async toggleTask(
     userId: string,
     taskId: string,

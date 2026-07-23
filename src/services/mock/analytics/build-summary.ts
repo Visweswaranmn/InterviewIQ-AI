@@ -17,16 +17,12 @@ import { clamp } from '@/lib/utils';
 
 export interface AnalyticsInputs {
   resumes: Resume[];
-  /** Latest analysis for the primary resume's current version, if any. */
-  primaryAnalysis: ResumeAnalysis | null;
-  /** Latest ATS score for the primary resume's current version, if any. */
-  primaryAts: AtsScore | null;
+  primaryAnalysis: ResumeAnalysis | null; // latest for the primary resume's current version
+  primaryAts: AtsScore | null; // ditto for its ATS score
   interviews: InterviewSession[];
-  /** Feedback for the same sessions, keyed by session id (may be sparse). */
-  feedbackBySession: Map<string, InterviewFeedback>;
+  feedbackBySession: Map<string, InterviewFeedback>; // keyed by session id, may be sparse
   plan: LearningPlan | null;
-  /** Injected for deterministic tests; defaults to `new Date()`. */
-  now?: Date;
+  now?: Date; // injected in tests; defaults to new Date()
 }
 
 const WEEKS_SHOWN = 8;
@@ -87,7 +83,7 @@ function skillSnapshot(feedbacks: InterviewFeedback[]): SkillSnapshotPoint[] {
   });
 }
 
-/** Longest run of consecutive calendar days ending at the most recent date. */
+// Longest run of back-to-back days ending on the most recent one.
 function computeStreak(dates: Date[]): number {
   if (dates.length === 0) return 0;
   const MS_PER_DAY = 86_400_000;
@@ -200,11 +196,9 @@ function buildAchievements(
   ];
 }
 
-/**
- * Pure aggregation over already-fetched domain records. Kept free of any
- * IndexedDB access so it's fully unit-testable; the handler is responsible for
- * fetching the inputs and calling this.
- */
+// Pure aggregation over records that have already been fetched. Deliberately
+// touches no IndexedDB so it stays unit-testable — the handler does the
+// fetching and hands the inputs in here.
 export function buildAnalyticsSummary(inputs: AnalyticsInputs): AnalyticsSummary {
   const { resumes, primaryAnalysis, primaryAts, interviews, feedbackBySession, plan } =
     inputs;

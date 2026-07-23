@@ -6,19 +6,14 @@ import { Label } from './label';
 
 export interface TextFieldProps extends Omit<InputProps, 'hasError' | 'id'> {
   label: string;
-  /** Validation message; when present the field renders in its error state. */
-  error?: string;
-  /** Helper text shown below the field when there's no error. */
-  description?: string;
+  error?: string; // presence flips the field into its error state
+  description?: string; // helper text, hidden while there's an error
   containerClassName?: string;
 }
 
-/**
- * A complete, accessible form control: label, input, and error/description text
- * wired together with `htmlFor`, `aria-describedby`, and `aria-invalid`. Password
- * fields gain a show/hide toggle automatically. Designed to spread React Hook
- * Form's `register()` directly onto it.
- */
+// Label + input + error/description, wired together with htmlFor /
+// aria-describedby / aria-invalid. Password inputs get a show/hide toggle for
+// free. Spread RHF's register() straight onto it.
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
   (
     { label, error, description, type = 'text', containerClassName, className, ...props },

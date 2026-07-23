@@ -8,15 +8,12 @@ import { useAudioRecorder } from '../hooks/use-audio-recorder';
 
 interface VoiceAnswerPanelProps {
   onSend: (text: string) => void;
-  /** Disabled while the interviewer is responding. */
-  disabled?: boolean;
+  disabled?: boolean; // true while the interviewer is mid-reply
 }
 
-/**
- * Voice-first answer composer. Recording transcribes speech into the (editable)
- * answer box and captures audio for playback. Everything still works by typing,
- * so it degrades gracefully without a mic or speech support.
- */
+// Voice-first answer box. Recording transcribes into the (still editable) text
+// area and keeps the audio around for playback. Typing works exactly the same,
+// so no mic or no speech support just means you type.
 export function VoiceAnswerPanel({ onSend, disabled }: VoiceAnswerPanelProps) {
   const [text, setText] = useState('');
 

@@ -7,7 +7,7 @@ import {
   type NotificationType,
 } from '@/types/notification';
 
-/** Persisted per-user dedup state so reminders/unlocks fire at most once. */
+// Per-user dedup state we persist so reminders/unlocks fire at most once.
 export interface NotificationSyncState {
   seenAchievementIds: string[];
   notifiedPlanIds: string[];
@@ -29,8 +29,7 @@ export interface NotificationSyncInputs {
   planCompletionRate: number | null;
   interviews: InterviewSession[];
   now: Date;
-  /** Defaults to all-enabled when omitted. */
-  preferences?: NotificationPreferences;
+  preferences?: NotificationPreferences; // omitted = everything enabled
 }
 
 export interface NewNotification {
@@ -48,12 +47,9 @@ export interface NotificationSyncResult {
 const INTERVIEW_REMINDER_AFTER_DAYS = 3;
 const LEARNING_REMINDER_AFTER_DAYS = 2;
 
-/**
- * Deterministic notification generation: diffs the current app state against
- * what the user has already been notified about, producing any new
- * notifications plus the updated dedup state to persist. Pure and
- * side-effect-free — the caller persists both the notifications and the state.
- */
+// Deterministic notification generation. Diffs current app state against what
+// the user's already seen and returns any new notifications plus the updated
+// dedup state. Pure — the caller is the one that persists both.
 export function syncNotifications(
   inputs: NotificationSyncInputs,
   state: NotificationSyncState,

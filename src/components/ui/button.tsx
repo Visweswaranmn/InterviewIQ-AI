@@ -36,7 +36,7 @@ const buttonVariants = cva(
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
-  /** Renders a spinner and disables the button while an async action runs. */
+  // shows a spinner and disables the button while an async action runs
   isLoading?: boolean;
 }
 

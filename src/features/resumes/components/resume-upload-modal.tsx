@@ -9,14 +9,12 @@ interface ResumeUploadModalProps {
   onClose: () => void;
   title: string;
   description: string;
-  /** Performs the upload; the modal handles loading, errors, and closing. */
+  // does the actual upload — the modal takes care of loading/errors/closing
   onUpload: (file: File) => Promise<unknown>;
 }
 
-/**
- * Modal wrapper around the dropzone used for both creating a resume and adding
- * a new version. Owns the in-flight and error state for the upload.
- */
+// Dropzone in a modal, shared by "new resume" and "add a version". Holds the
+// in-flight and error state for the upload itself.
 export function ResumeUploadModal({
   open,
   onClose,
